@@ -176,8 +176,8 @@ def home():
     reel = "".join(f'<figure><img src="img/{x}" alt="Rento Fun guests on tour" loading="lazy"></figure>' for x in own) * 2
     rentals = [BYSLUG[s] for s in ["cruise-day-scooter","harley-davidson","bike-rental","mini-van"]]
     body = f'''<section class="hero"><div class="wrap"><div>
-<h1>The wild side of Bonaire. <em>Back before all aboard.</em></h1>
-<p class="lead">ATV, Land Rover and island tours from the cruise pier. Local guides since 1999.</p>
+<h1>Bonaire tours and rentals, <em>right at the cruise pier.</em></h1>
+<p class="lead">ATV, UTV, Land Rover and island tours. Scooters, Harleys and bikes to rent. Local guides since 1999.</p>
 <form class="dock" id="dock"><h2>When is your port day?</h2>
 <div class="row"><div><label for="dd">Date</label><input type="date" id="dd"></div>
 <div><label for="da">Ship docks</label><input type="time" id="da" value="08:00"></div>
@@ -189,20 +189,20 @@ def home():
 <div class="mapnote"><span id="mapnote">Pick a tour to see where it goes.</span><a id="maplink" href="tours.html">All tours →</a></div></div>
 </div></section>
 
-<section class="stops"><div class="wrap stops-intro"><h2>The stops your ship <em>doesn't show you.</em></h2>
-<p>Bonaire is more than the reef. The other side of the island is dirt roads, salt and flamingos.</p></div>
+<section class="stops"><div class="wrap stops-intro"><h2>Where the tours go</h2>
+<p>Salt flats, flamingos, caves and the East Coast. Scroll and the map follows.</p></div>
 <div class="wrap stopsplit"><div class="stopmap" id="stopmap"></div><div class="stoplist">{scenes}</div></div></section>
 
 <section class="block" id="tours"><div class="wrap"><div class="head"><h2>Tours</h2><p>Small groups. Local guides. Real prices before you book.</p></div>
 <div class="tours">{"".join(card(p,"") for p in tours[:6])}</div>
 <p style="margin-top:28px"><a class="btn ghost" href="tours.html">All tours and the Harley ride</a></p></div></section>
 
-{f'<section class="guests"><div class="wrap head"><h2>Real riders. Real dust.</h2><p>Photos from our guests and our crew.</p></div><div class="reel">{reel}</div></section>' if own else ""}
+{f'<section class="guests"><div class="wrap head"><h2>Guest photos</h2><p>Taken on our tours by guests and crew.</p></div><div class="reel">{reel}</div></section>' if own else ""}
 
-<section class="block rentals"><div class="wrap"><div class="head"><h2>Rentals</h2><p>Rather explore on your own? Pick your wheels near the pier.</p></div>
+<section class="block rentals"><div class="wrap"><div class="head"><h2>Rentals</h2><p>Scooters, Harleys, bikes and vans. Pick up near the pier.</p></div>
 <div class="rgrid">{"".join(f'<a class="rent reveal" href="{url(p)}">{ICONS[p["icon"]]}<h3>{E(p["name"])}</h3><p>{E(p["short"])}</p><div class="row">{price_html(p)}<span class="go">→</span></div></a>' for p in rentals)}</div></div></section>
 
-<section class="block wear"><div class="wrap"><div><h2>Dress for dust</h2><p>The East Coast is wild for a reason. Pack these and you'll love every bump.</p></div>
+<section class="block wear"><div class="wrap"><div><h2>What to wear on the ATV</h2><p>The East Coast roads are dirt. Bring these.</p></div>
 <div class="kit">
 <div><span class="ic">{ICON("hoodie")}</span>Long sleeves</div>
 <div><span class="ic">{ICON("sneaker")}</span>Closed shoes</div>
@@ -213,7 +213,7 @@ def home():
 </div></div></section>
 
 <section class="cta"><svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60c100-40 200 40 300 0s200-40 300 0 200 40 300 0 200-40 300 0v60H0z" fill="#fff"/></svg>
-<div class="wrap"><h2>Docking soon?</h2><p>Send us your ship and date. We tell you what fits before you sail in.</p>
+<div class="wrap"><h2>Send us your ship and date</h2><p>We reply with the tours that fit your day.</p>
 <a class="btn" href="https://wa.me/{WA}?text={E("Hi Rento Fun! My ship docks in Bonaire on ")}">WhatsApp us</a>
 <a class="btn ghost" href="cruise-passengers.html">Plan my port day</a></div></section>'''
     (ROOT/"index.html").write_text(page("Rento Fun Adventures · Bonaire tours and rentals",
@@ -252,7 +252,7 @@ def rentals():
     head = "".join(f"<th>{E(BYSLUG[s]['name'].replace(' Tours & Rental','').replace(' Rental',''))}</th>" for s,*_ in VEH)
     table = "".join(f"<tr><th>{E(r[0])}</th>" + "".join(f"<td{' class=ask' if c=='Ask us' else ''}>{E(c)}</td>" for c in r[1:]) + "</tr>" for r in CMP)
     body = f'''<main><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Rentals</div>
-<div class="pagehead"><h1>Pick your wheels.</h1><p>Scooters, Harleys, bikes and vans. Pick up at our booth next to the cruise terminal.</p></div>
+<div class="pagehead"><h1>Rentals</h1><p>Scooters, Harleys, bikes and vans. Pick up at our booth next to the cruise terminal.</p></div>
 <div class="pickup">
 <div><span class="ic">{ICON("map-pin")}</span><b>Booth by the terminal</b><span>Exit the terminal, turn left along the tents.</span></div>
 <div><span class="ic">{ICON("clock")}</span><b>09:00 to 16:00</b><span>Booth hours on ship days. Office 09:00 to 17:00.</span></div>
