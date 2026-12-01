@@ -74,7 +74,7 @@ SCENES = [
 def url(p, r=""): return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
 def money(v): return "Ask" if v is None else f"${v:,.2f}".replace(".00","")
 def price_html(p):
-    return '<span class="price"><small>Rates</small>On request</span>' if p["price"] is None else f'<span class="price"><small>From</small>{money(p["price"])}</span>'
+    return '<span class="price req"><small>Rates</small>On request</span>' if p["price"] is None else f'<span class="price"><small>From</small>{money(p["price"])}</span>'
 
 def card(p, r):
     im = card_img[p["slug"]]
@@ -130,7 +130,7 @@ def product_page(p):
     r = "../"
     days = "Mon to Sat" if p["days"]==[0,1,2,3,4,5] else ("Sundays" if p["days"]==[6] else "Daily")
     clock = ", ".join(t for t in p["times"] if ":" in t)
-    facts = [p["durtxt"], days + (f" · {clock}" if clock else ""), p["age"]]
+    facts = [x for x in [p["durtxt"], days + (f" · {clock}" if clock else ""), p["age"]] if x]
     crumbs = {"tour":("tours.html","Tours"),"rent":("rentals.html","Rentals"),"transport":("transportation.html","Transport")}[p["kind"]]
     hi = hero_img[p["slug"]]
     heroimg = f'<img class="bg" src="{r}img/{hi}" alt="">' + credit(hi) if hi else ""
@@ -219,6 +219,50 @@ def home():
     (ROOT/"index.html").write_text(page("Rento Fun Adventures · Bonaire tours and rentals",
         "ATV, Land Rover and island tours on Bonaire since 1999. Meet us left of the cruise terminal. Scooter, bike and Harley rentals.", body))
 
+VEH = [
+ ("cruise-day-scooter", "flamingo", "guests/scooters-lineup.jpg", "scooter",
+  [("Engine","Yamaha Zuma 50cc"),("Max load","143 kg"),("Age","21+"),("Deposit","$300"),("Return","By 16:00")],
+  "Helmet, map, lock, fuel and liability insurance included."),
+ ("harley-davidson", "ink", None, "motorcycle",
+  [("Ride","Solo or guided"),("Age","18+"),("Licence","Full, valid"),("Deposit","$1,000")],
+  "Bring a major credit card for the deposit."),
+ ("bike-rental", "cactus", None, "bicycle",
+  [("Models","City or pro mountain"),("Rates","On request")],
+  "Flat coast roads and a sea breeze."),
+ ("mini-van", "sand", None, "van",
+  [("Seats","Up to 11"),("Rate","$120 per day"),("Licence","Valid driver's licence")],
+  "One van for the whole family or group."),
+]
+CMP = [("Driver's licence","Yes","Full licence","Ask us","Yes"),
+       ("Minimum age","21+","18+","Ask us","Ask us"),
+       ("Deposit","$300","$1,000","Ask us","Ask us"),
+       ("Payment for deposit","Mastercard, Visa, Diners or cash","Major credit card","Ask us","Ask us"),
+       ("Riding experience","Motorcycle experience","Ask us","Ask us","Ask us"),
+       ("Fuel included","Yes","Ask us","No fuel needed","Ask us")]
+
+def rentals():
+    rows = ""
+    for slug, tone, photo, icon, specs, note in VEH:
+        p = BYSLUG[slug]
+        media = f'<img src="img/{photo}" alt="{E(p["name"])}" loading="lazy">' if photo and (IMG/photo).exists() else f'<div class="vicon">{ICON(icon)}</div>'
+        rows += f'''<article class="vrow tone-{tone} reveal"><a class="vmedia" href="{url(p)}">{media}</a>
+<div class="vbody"><h2>{E(p["name"])}</h2><p>{E(p["short"])}</p>
+<dl class="vspec">{"".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k,v in specs)}</dl><p class="vnote">{E(note)}</p></div>
+<div class="vbuy">{price_html(p)}<span class="unit">{E(p["unit"]) if p["price"] and p["unit"]!="from" else ""}</span><a class="btn" href="{url(p)}">Reserve</a><a class="vmore" href="{url(p)}">Check dates →</a></div></article>'''
+    head = "".join(f"<th>{E(BYSLUG[s]['name'].replace(' Tours & Rental','').replace(' Rental',''))}</th>" for s,*_ in VEH)
+    table = "".join(f"<tr><th>{E(r[0])}</th>" + "".join(f"<td{' class=ask' if c=='Ask us' else ''}>{E(c)}</td>" for c in r[1:]) + "</tr>" for r in CMP)
+    body = f'''<main><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Rentals</div>
+<div class="pagehead"><h1>Pick your wheels.</h1><p>Scooters, Harleys, bikes and vans. Pick up at our booth next to the cruise terminal.</p></div>
+<div class="pickup">
+<div><span class="ic">{ICON("map-pin")}</span><b>Booth by the terminal</b><span>Exit the terminal, turn left along the tents.</span></div>
+<div><span class="ic">{ICON("clock")}</span><b>09:00 to 16:00</b><span>Booth hours on ship days. Office 09:00 to 17:00.</span></div>
+<div><span class="ic">{ICON("calendar-check")}</span><b>Reserve ahead</b><span>Pick a date, we confirm on WhatsApp.</span></div></div>
+<div class="vlist">{rows}</div>
+<div class="cmp"><h2>What you need</h2><p>Bring these to the booth and you ride the same day.</p>
+<div class="cmp-scroll"><table><thead><tr><th></th>{head}</tr></thead><tbody>{table}</tbody></table></div></div>
+</div></main>'''
+    (ROOT/"rentals.html").write_text(page("Rentals · Rento Fun Bonaire", "Scooter, Harley Davidson, bike and mini van rental by the Bonaire cruise terminal.", body, "", "rentals.html"))
+
 def cruise():
     body = f'''<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Cruise passengers</div>
 <div class="pagehead"><h1>What fits my ship?</h1><p>Enter your port day. We check every tour against all aboard, with an hour of margin.</p></div>
@@ -281,7 +325,7 @@ def main():
     home()
     listing("tours.html","Tours","Tours","Off-road, on the bus or by the beach. Every tour starts at the cruise pier or your hotel.",
             [p for p in P if p["kind"]=="tour" or p.get("intour")], "tours.html")
-    listing("rentals.html","Rentals","Rentals","Scooters, bikes, Harleys and vans. Pick up near the pier.", [p for p in P if p["kind"]=="rent"], "rentals.html")
+    rentals()
     listing("transportation.html","Transport","Transport","Airport transfers, private drivers and shuttles for any group size.",
             [BYSLUG["private-transport"], BYSLUG["mini-van"]], "transportation.html")
     cruise(); faq(); contact()

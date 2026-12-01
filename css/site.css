@@ -405,3 +405,49 @@ svg.ph-i{fill:currentColor!important;stroke:none!important}
 .routebox+.split,.routebox{margin-bottom:0}
 .note:first-of-type{margin-top:36px}
 .gallery{margin-bottom:8px}
+/* rentals page */
+.pickup{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.pickup>div{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.pickup .ic{grid-row:span 2;width:46px;height:46px;border-radius:13px;background:var(--paper-2);display:grid;place-items:center;color:var(--ink)}
+.pickup .ic svg{width:26px;height:26px}
+.pickup b{font-size:16px}.pickup span:last-child{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.pickup{grid-template-columns:1fr}}
+.vlist{display:grid;gap:18px}
+.vrow{display:grid;grid-template-columns:300px 1fr 220px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.vmedia{display:block;position:relative;min-height:240px;overflow:hidden}
+.vmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vrow:hover .vmedia img{transform:scale(1.04)}
+.vicon{position:absolute;inset:0;display:grid;place-items:center}
+.vicon svg{width:42%;height:auto;transition:transform .5s}
+.vrow:hover .vicon svg{transform:translateX(6px) rotate(-3deg)}
+.tone-flamingo .vmedia{background:var(--flamingo-l)}.tone-flamingo .vicon{color:#B23A55}
+.tone-ink .vmedia{background:var(--ink)}.tone-ink .vicon{color:var(--flamingo)}
+.tone-cactus .vmedia{background:#DCE7D5}.tone-cactus .vicon{color:#3F5F35}
+.tone-sand .vmedia{background:var(--paper-3)}.tone-sand .vicon{color:var(--ink)}
+.vbody{padding:26px 28px}
+.vbody h2{font-size:42px}
+.vbody>p{color:var(--muted);margin-top:8px}
+.vspec{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.vspec div{background:var(--paper);border-radius:12px;padding:8px 12px}
+.vspec dt{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.vspec dd{font-weight:700;font-size:15px}
+.vnote{font-size:14px;color:var(--muted);margin-top:14px}
+.vbuy{border-left:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(180deg,#fff,var(--paper))}
+.vbuy .price{font-size:44px}
+.vbuy .unit{font-size:14px;color:var(--muted);margin-bottom:12px}
+.vbuy .btn{width:100%}
+.vmore{text-align:center;font-size:14px;font-weight:600;color:var(--dust-d);text-decoration:none;margin-top:6px}
+@media(max-width:1020px){.vrow{grid-template-columns:240px 1fr}.vbuy{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;flex-wrap:wrap}.vbuy .btn{width:auto;margin-left:auto}.vbuy .unit{margin:0}}
+@media(max-width:640px){.vrow{grid-template-columns:1fr}.vmedia{min-height:200px}}
+.cmp{margin:72px 0 96px}
+.cmp h2{font-size:clamp(44px,5vw,72px)}
+.cmp>p{color:var(--muted);margin:10px 0 24px}
+.cmp-scroll{overflow-x:auto;background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.cmp table{width:100%;border-collapse:collapse;min-width:720px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.cmp thead th{font:800 22px/1 var(--display);text-transform:uppercase;background:var(--ink);color:#fff}
+.cmp tbody th{font-weight:700;width:22%}
+.cmp td.ask{color:var(--muted);font-style:italic}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.vbuy .price{white-space:nowrap}
+.price.req{font-size:26px!important;white-space:nowrap}
