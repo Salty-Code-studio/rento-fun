@@ -38,7 +38,7 @@ def credit(path, r=""):
 CARD = {
  "atv-east-coast": ["guests/atv-utv-trail.jpg", "341374.jpg"], "utv-four-seater": ["guests/utv-red-zforce.jpg", "341372.jpg"],
  "cruise-day-beach-escape": ["317446.jpg"], "land-rover-off-road": ["315123.jpg"],
- "party-bus-history-tour": ["guests/party-buses.jpg"], "washington-park-day-tour": ["stock/washington-park-2.jpg"],
+ "party-bus-history-tour": ["guests/party-buses.jpg"], "washington-park-day-tour": ["stock/washington-park.jpg"],
  "private-highlights-tour": ["stock/slave-huts.jpg"], "harley-davidson": ["stock/coast-road.jpg"],
  "cruise-day-scooter": ["guests/scooters-lineup.jpg"], "bike-rental": ["stock/kralendijk.jpg"],
  "mini-van": ["stock/kunuku.jpg"], "private-transport": ["stock/kralendijk-2.jpg"],
@@ -46,7 +46,7 @@ CARD = {
 HERO = {
  "atv-east-coast": ["stock/east-coast.jpg"], "utv-four-seater": ["guests/fleet-lineup.jpg"],
  "land-rover-off-road": ["stock/onima-trail.jpg"], "cruise-day-beach-escape": ["stock/kralendijk-2.jpg"],
- "party-bus-history-tour": ["stock/salt-hills.jpg"], "washington-park-day-tour": ["stock/washington-park-2.jpg"],
+ "party-bus-history-tour": ["stock/salt-hills.jpg"], "washington-park-day-tour": ["stock/washington-park.jpg"],
  "private-highlights-tour": ["stock/slave-huts.jpg"], "harley-davidson": ["stock/coast-road.jpg"],
  "cruise-day-scooter": ["guests/scooters-lineup.jpg"], "bike-rental": ["stock/kralendijk.jpg"],
  "mini-van": ["stock/kunuku.jpg"], "private-transport": ["stock/kralendijk-2.jpg"],
@@ -55,11 +55,11 @@ card_img = {p["slug"]: pick(*CARD.get(p["slug"], [])) for p in P}
 hero_img = {p["slug"]: pick(*HERO.get(p["slug"], [])) or card_img[p["slug"]] for p in P}
 
 SCENES = [
- ("lagun", ["stock/east-coast.jpg"], "Where the trade winds hit land.",
+ ("lagun|The windward East Coast", ["stock/east-coast.jpg"], "Where the trade winds hit land.",
   "The windward coast is all surf, rock and cactus. No hotels. No crowds. Just the trail.", ["atv-east-coast","utv-four-seater","land-rover-off-road"]),
- ("indian-drawings", ["stock/onima-trail.jpg"], "Old drawings at the end of a dirt track.",
+ ("indian-drawings|The Onima trail", ["stock/onima-trail.jpg"], "Old drawings at the end of a dirt track.",
   "The Indian inscriptions at Onima. Getting there is half the fun.", ["atv-east-coast","land-rover-off-road"]),
- ("caves", ["guests/atv-cave-stop.jpg"], "Park the ATV under the rock.",
+ ("caves|A cave stop on the ATV route", ["guests/atv-cave-stop.jpg"], "Park the ATV under the rock.",
   "The caves near Spelonk. Keep a look out for goats, iguanas and donkeys.", ["atv-east-coast","utv-four-seater"]),
  ("pekelmeer", ["stock/flamingos.jpg"], "Pink water. Pink birds.",
   "The Pekelmeer is a flamingo sanctuary. The salt pans glow pink in the sun.", ["party-bus-history-tour"]),
@@ -67,8 +67,8 @@ SCENES = [
   "White salt hills, the old slave huts and two centuries of island history.", ["party-bus-history-tour","private-highlights-tour"]),
  ("willemstoren-lighthouse", ["stock/lighthouse.jpg"], "The lighthouse at the south tip.",
   "Willemstoren stands where the salt pans meet the sea. Then it's beach time at Sorobon.", ["party-bus-history-tour"]),
- ("boka-slagbaai", ["stock/washington-park-2.jpg"], "The north is a national park.",
-  "Rincon, flamingos, iguanas and Boka Slagbaai. A full day by Land Rover, lunch included.", ["washington-park-day-tour"]),
+ ("washington-park-gate|Washington Slagbaai National Park", ["stock/washington-park.jpg"], "The north is a national park.",
+  "Rincon, iguanas, cactus forest and Boka Slagbaai. A full day by Land Rover, lunch included.", ["washington-park-day-tour"]),
 ]
 
 def url(p, r=""): return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
@@ -163,12 +163,13 @@ def home():
     tours = [p for p in P if p["kind"]=="tour"]
     picker = "".join(f'<button type="button" data-route="{p["slug"]}" aria-pressed="false"><span class="dot">{ICONS[p["icon"]]}</span><span><b>{E(p["name"].split(",")[0])}</b><small>{E(p["durtxt"])} · from {money(p["price"])}</small></span><span class="fitmark" hidden></span></button>' for p in tours)
     scenes = ""
-    for stop, cands, h, line, slugs in SCENES:
+    for stopkey, cands, h, line, slugs in SCENES:
+        stop, _, area = stopkey.partition("|")
         im = pick(*cands)
         if not im: continue
         links = "".join(f'<a href="{url(BYSLUG[s])}">{E(BYSLUG[s]["name"])} →</a>' for s in slugs)
         scenes += f'''<article class="stopcard" data-stopcard="{stop}"><div class="sc-ph"><img src="img/{im}" alt="" loading="lazy">{credit(im)}</div><div class="sc-bd">
-<div class="coord" data-stop="{stop}"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></div>
+<div class="coord" data-stop="{stop}" data-area="{E(area)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></div>
 <h3>{E(h)}</h3><p>{E(line)}</p><div class="on-tours">{links}</div></div></article>'''
     guests = sorted(str(x.relative_to(IMG)) for x in (IMG/"guests").glob("*.jpg") if "selfie" not in x.name) if (IMG/"guests").exists() else []
     own = guests + [x for x in ["341374.jpg","341372.jpg","317446.jpg","315123.jpg"] if (IMG/x).exists()]
@@ -272,7 +273,7 @@ def main():
         "lagun": ["stock/east-coast.jpg"], "lagun-departure": ["guests/fleet-lineup.jpg"], "indian-drawings": ["stock/onima-trail.jpg"],
         "caves": ["guests/atv-cave-stop.jpg"], "willemstoren-lighthouse": ["stock/lighthouse.jpg"], "bolivia-plantation": ["stock/kunuku.jpg"],
         "pekelmeer": ["stock/flamingos.jpg"], "salt-hills": ["stock/salt-hills-3.jpg"], "slave-huts": ["stock/slave-huts.jpg"],
-        "seru-largu": ["stock/seru-largu.jpg"], "washington-park-gate": ["stock/washington-park.jpg"], "boka-slagbaai": ["stock/washington-park-2.jpg"],
+        "seru-largu": ["stock/seru-largu.jpg"], "washington-park-gate": ["stock/washington-park.jpg"], "boka-slagbaai": ["stock/washington-park.jpg"],
         "te-amo-beach": ["317446.jpg"],
     }.items()}
     (ROOT/"js"/"data.js").write_text("window.RF=" + json.dumps({"wa":WA,"products":data}, ensure_ascii=False) + ";\nwindow.RF_STOP_PHOTOS=" + json.dumps({k:v for k,v in SP.items() if v}) + ";\n")

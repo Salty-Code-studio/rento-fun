@@ -90,7 +90,8 @@
   // scene coordinates
   if (MAP) $$("[data-stop]").forEach(c => {
     const s = MAP.stops[c.dataset.stop];
-    if (s && s.lat) $("span", c).textContent = `${stopName(c.dataset.stop)} · ${Math.abs(s.lat).toFixed(3)}° N, ${Math.abs(s.lon).toFixed(3)}° W`;
+    if (c.dataset.area) $("span", c).textContent = c.dataset.area;
+    else if (s && s.lat) $("span", c).textContent = `${stopName(c.dataset.stop)} · ${Math.abs(s.lat).toFixed(3)}° N, ${Math.abs(s.lon).toFixed(3)}° W`;
     else c.remove();
   });
   if (!MAP) $$("[data-stop]").forEach(c => c.remove());
@@ -208,7 +209,8 @@
       [ring, here].forEach(c => { c.setAttribute("cx", s.x); c.setAttribute("cy", s.y); });
       const left = s.x > full[0] + full[2] * 0.6;
       label.setAttribute("x", s.x + (left ? -26 : 26)); label.setAttribute("y", s.y + 8);
-      label.setAttribute("text-anchor", left ? "end" : "start"); label.textContent = s.name;
+      const area = (cards.find(c => c.dataset.stopcard === id) || {}).querySelector?.("[data-area]")?.dataset.area;
+      label.setAttribute("text-anchor", left ? "end" : "start"); label.textContent = area || s.name;
       fly(s.x + (left ? -full[2] * 0.1 : full[2] * 0.1), s.y, full[2] * 0.62);
     };
     const obs = new IntersectionObserver(es => {
@@ -259,7 +261,7 @@
 <form novalidate>
   <h3>${verb}</h3>
   <p class="from">${p.price ? `From <b>${money(p.price)}</b> ${esc(p.unit)}` : "Rates on request"}</p>
-  <div class="fld"><label for="bd">Date</label><input type="date" id="bd" min="${isoToday()}" required><div class="hint" id="dh"></div></div>
+  <div class="fld"><span class="lbl">Date</span><input type="hidden" id="bd"><div class="cal" id="cal"></div><div class="hint" id="dh"></div></div>
   <div class="fld"><span class="lbl">Departure</span><div class="chips">${p.times.map(t => chip("time", t)).join("")}</div></div>
   ${p.models ? `<div class="fld"><span class="lbl">Model</span><div class="chips">${p.models.map(m => chip("model", m)).join("")}</div></div>` : ""}
   <div class="fld"><span class="lbl">${esc(p.qty)}</span>
@@ -286,6 +288,40 @@
     const addons = new Set();
     const pre = params.get("date") || (saved && saved.d);
     if (pre && pre >= isoToday()) dateEl.value = pre;
+    // ---- availability calendar ----
+    const cal = $("#cal", box);
+    const today = isoToday();
+    const runs = iso => !p.days || p.days.includes(weekday(iso));
+    let view = (dateEl.value || today).slice(0, 7);
+    const isoOf = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const drawCal = () => {
+      const [y, m] = view.split("-").map(Number);
+      const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+      const canBack = view > today.slice(0, 7);
+      let cells = "";
+      for (let i = 0; i < lead; i++) cells += `<span></span>`;
+      for (let d = 1; d <= n; d++) {
+        const iso = isoOf(y, m, d), past = iso < today, on = runs(iso), sel = iso === dateEl.value, ship = saved && saved.d === iso;
+        const cls = ["day", past ? "past" : on ? "run" : "off", sel ? "sel" : "", ship ? "ship" : "", iso === today ? "today" : ""].join(" ");
+        const why = past ? "Past" : on ? `Runs ${p.times.join(", ")}` : "Not running this day";
+        cells += `<button type="button" class="${cls}" data-day="${iso}" ${past ? "disabled" : ""} aria-pressed="${sel}" aria-label="${nice(iso)}: ${why}${ship ? ", your port day" : ""}" title="${why}">${d}</button>`;
+      }
+      cal.innerHTML = `<div class="cal-h"><button type="button" class="nav-b" data-nav="-1" ${canBack ? "" : "disabled"} aria-label="Previous month">‹</button>
+        <b>${first.toLocaleDateString("en-GB", {month: "long", year: "numeric"})}</b>
+        <button type="button" class="nav-b" data-nav="1" aria-label="Next month">›</button></div>
+        <div class="cal-w">${["M","T","W","T","F","S","S"].map(x => `<span>${x}</span>`).join("")}</div>
+        <div class="cal-g">${cells}</div>
+        <div class="cal-k"><span><i class="k run"></i>Runs</span><span><i class="k off"></i>Not running</span>${saved ? `<span><i class="k ship"></i>Your port day</span>` : ""}</div>`;
+    };
+    cal.addEventListener("click", e => {
+      const nb = e.target.closest("[data-nav]");
+      if (nb) { const [y, m] = view.split("-").map(Number); const d = new Date(y, m - 1 + Number(nb.dataset.nav), 1); view = isoOf(d.getFullYear(), d.getMonth() + 1, 1).slice(0, 7); drawCal(); return; }
+      const b = e.target.closest("[data-day]");
+      if (b && !b.disabled) { dateEl.value = b.dataset.day; drawCal(); draw(); }
+    });
+    // jump to the first running day if nothing chosen
+    if (!dateEl.value) { const d = new Date(today + "T12:00:00"); for (let i = 0; i < 60; i++) { const iso = isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); if (runs(iso)) { view = iso.slice(0, 7); break; } d.setDate(d.getDate() + 1); } }
+    drawCal();
     const draw = () => {
       q.textContent = state.qty;
       $("#minus", box).disabled = state.qty <= min; $("#plus", box).disabled = state.qty >= max;

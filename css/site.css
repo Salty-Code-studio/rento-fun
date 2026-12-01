@@ -376,3 +376,32 @@ svg.ph-i{fill:currentColor!important;stroke:none!important}
   .stopmap{top:78px;height:34vh;min-height:220px;z-index:2;box-shadow:0 18px 30px -12px rgba(0,0,0,.5)}
   .stoplist{padding:2vh 0 10vh}
 }
+/* availability calendar */
+.cal{background:var(--paper);border-radius:16px;padding:12px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font:800 20px/1 var(--display);text-transform:uppercase}
+.cal-h .nav-b{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.cal-h .nav-b:disabled{opacity:.3;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-w span{font:500 11px var(--mono);color:var(--muted);padding:4px 0}
+.cal .day{position:relative;aspect-ratio:1;border-radius:10px;border:0;background:transparent;font:600 14px Figtree;color:var(--text);cursor:pointer;transition:background .15s}
+.cal .day.run{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.cal .day.run:hover{background:#DDEBD6}
+.cal .day.run:after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--cactus);transform:translateX(-50%)}
+.cal .day.off{color:#B4AA9A;text-decoration:line-through;cursor:not-allowed}
+.cal .day.past{color:#CFC6B6;cursor:default}
+.cal .day.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cal .day.ship:before{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--flamingo)}
+.cal .day.sel{background:var(--ink)!important;color:#fff;box-shadow:none}
+.cal .day.sel:after{background:#fff}
+.cal-k{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.cal-k span{display:flex;align-items:center;gap:6px}
+.cal-k .k{width:10px;height:10px;border-radius:3px;display:inline-block}
+.k.run{background:#fff;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.k.off{background:#E5DCCB}
+.k.ship{background:var(--flamingo);border-radius:50%}
+.split{margin-top:52px}
+.split h2{margin-top:0!important}
+.routebox+.split,.routebox{margin-bottom:0}
+.note:first-of-type{margin-top:36px}
+.gallery{margin-bottom:8px}
