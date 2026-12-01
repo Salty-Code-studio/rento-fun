@@ -451,3 +451,9 @@ svg.ph-i{fill:currentColor!important;stroke:none!important}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
 .vbuy .price{white-space:nowrap}
 .price.req{font-size:26px!important;white-space:nowrap}
+
+/* portrait stop photos: show the whole subject over a blurred fill */
+.sc-ph.tall{background:#0B2530}
+.sc-ph.tall img.fill{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px);opacity:.85}
+.sc-ph.tall img:not(.fill){position:relative;object-fit:contain}
+.stopcard.on .sc-ph.tall img{transform:none}

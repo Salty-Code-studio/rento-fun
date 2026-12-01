@@ -71,6 +71,12 @@ SCENES = [
   "Rincon, iguanas, cactus forest and Boka Slagbaai. A full day by Land Rover, lunch included.", ["washington-park-day-tour"]),
 ]
 
+def is_tall(path):
+    import subprocess
+    o = subprocess.run(["sips","-g","pixelWidth","-g","pixelHeight",str(path)],capture_output=True,text=True).stdout.split()
+    try: return int(o[o.index("pixelHeight:")+1]) > int(o[o.index("pixelWidth:")+1])
+    except Exception: return False
+
 def url(p, r=""): return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
 def money(v): return "Ask" if v is None else f"${v:,.2f}".replace(".00","")
 def price_html(p):
@@ -168,7 +174,10 @@ def home():
         im = pick(*cands)
         if not im: continue
         links = "".join(f'<a href="{url(BYSLUG[s])}">{E(BYSLUG[s]["name"])} →</a>' for s in slugs)
-        scenes += f'''<article class="stopcard" data-stopcard="{stop}"><div class="sc-ph"><img src="img/{im}" alt="" loading="lazy">{credit(im)}</div><div class="sc-bd">
+        tall = is_tall(IMG/im)
+        ph = (f'<div class="sc-ph tall"><img class="fill" src="img/{im}" alt="" aria-hidden="true" loading="lazy"><img src="img/{im}" alt="" loading="lazy">{credit(im)}</div>' if tall
+              else f'<div class="sc-ph"><img src="img/{im}" alt="" loading="lazy">{credit(im)}</div>')
+        scenes += f'''<article class="stopcard" data-stopcard="{stop}">{ph}<div class="sc-bd">
 <div class="coord" data-stop="{stop}" data-area="{E(area)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></div>
 <h3>{E(h)}</h3><p>{E(line)}</p><div class="on-tours">{links}</div></div></article>'''
     guests = sorted(str(x.relative_to(IMG)) for x in (IMG/"guests").glob("*.jpg") if "selfie" not in x.name) if (IMG/"guests").exists() else []
