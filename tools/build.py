@@ -1,143 +1,93 @@
 #!/usr/bin/env python3
-"""Builds every page of the Rento Fun concept site from one product list.
-All facts come from rentofun.com (read 2026-11-30). Run: python3 tools/build.py"""
-import json, html, pathlib
+"""Builds every page of the Rento Fun concept site. Run: python3 tools/build.py
+Facts: tools/products.py. Map: js/map-data.js. Photos: img/ (+ img/CREDITS.json)."""
+import json, html, pathlib, sys, time
+V = str(int(time.time()))
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from products import P, BYSLUG, ICONS
+_ICODIR = pathlib.Path(__file__).parent / "icons"
+def ICON(name):
+    svg = (_ICODIR / f"{name}.svg").read_text().strip()
+    return svg.replace("<svg ", '<svg class="ph-i" aria-hidden="true" ', 1)
+for _k, _n in {"atv":"jeep","car":"car-profile","bus":"bus","park":"tree-palm","star":"star","moto":"motorcycle","scooter":"scooter","bike":"bicycle","van":"van"}.items():
+    ICONS[_k] = ICON(_n)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WA = "5997862131"           # WhatsApp listed on rentofun.com
-PHONE = "+599 786 2131"
+IMG = ROOT / "img"
+WA, PHONE = "5997862131", "+599 786 2131"
 E = html.escape
 
-ICONS = {
-  "atv": '<svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M6 14l3-6h6l3 6"/></svg>',
-  "bus": '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M8 5v6M16 5v6"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg>',
-  "park": '<svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-3-3-6-2-7 0 3 0 5 1 7 3M12 8c3-3 6-2 7 0-3 0-5 1-7 3M12 13c-2-2-5-2-6 0 2 0 4 1 6 2M12 13c2-2 5-2 6 0-2 0-4 1-6 2"/></svg>',
-  "star": '<svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
-  "moto": '<svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h8l3-5-5-1-3 3H7M14 11l-2-4h3"/></svg>',
-  "scooter": '<svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h7l2-6h-4M13 11 11 6H8"/></svg>',
-  "bike": '<svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3.5"/><circle cx="19" cy="17" r="3.5"/><path d="M5 17l4-8h6l4 8M9 9l3 8M13 6h3"/></svg>',
-  "van": '<svg viewBox="0 0 24 24"><path d="M3 15V9a2 2 0 0 1 2-2h11l5 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>',
-  "car": '<svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M5 12h14"/></svg>',
+CREDITS = {}
+if (IMG / "CREDITS.json").exists():
+    for c in json.loads((IMG / "CREDITS.json").read_text()):
+        CREDITS[c["file"].split("img/")[-1]] = c
+
+def pick(*cands):
+    """First existing image (relative to img/). Globs allowed."""
+    for c in cands:
+        hits = sorted(IMG.glob(c)) if any(ch in c for ch in "*?[") else ([IMG / c] if (IMG / c).exists() else [])
+        if hits: return str(hits[0].relative_to(IMG))
+    return None
+
+def credit(path, r=""):
+    c = CREDITS.get(path)
+    if not c or not any(k in c.get("source_url","") for k in ("unsplash","pexels")): return ""
+    return f'<span class="credit">Photo: {E(c.get("photographer","") or "")}</span>'
+
+# card image (their own photos first) and hero image (big landscape first)
+CARD = {
+ "atv-east-coast": ["guests/atv-utv-trail.jpg", "341374.jpg"], "utv-four-seater": ["guests/utv-red-zforce.jpg", "341372.jpg"],
+ "cruise-day-beach-escape": ["317446.jpg"], "land-rover-off-road": ["315123.jpg"],
+ "party-bus-history-tour": ["guests/party-buses.jpg"], "washington-park-day-tour": ["stock/washington-park-2.jpg"],
+ "private-highlights-tour": ["stock/slave-huts.jpg"], "harley-davidson": ["stock/coast-road.jpg"],
+ "cruise-day-scooter": ["guests/scooters-lineup.jpg"], "bike-rental": ["stock/kralendijk.jpg"],
+ "mini-van": ["stock/kunuku.jpg"], "private-transport": ["stock/kralendijk-2.jpg"],
 }
+HERO = {
+ "atv-east-coast": ["stock/east-coast.jpg"], "utv-four-seater": ["guests/fleet-lineup.jpg"],
+ "land-rover-off-road": ["stock/onima-trail.jpg"], "cruise-day-beach-escape": ["stock/kralendijk-2.jpg"],
+ "party-bus-history-tour": ["stock/salt-hills.jpg"], "washington-park-day-tour": ["stock/washington-park-2.jpg"],
+ "private-highlights-tour": ["stock/slave-huts.jpg"], "harley-davidson": ["stock/coast-road.jpg"],
+ "cruise-day-scooter": ["guests/scooters-lineup.jpg"], "bike-rental": ["stock/kralendijk.jpg"],
+ "mini-van": ["stock/kunuku.jpg"], "private-transport": ["stock/kralendijk-2.jpg"],
+}
+card_img = {p["slug"]: pick(*CARD.get(p["slug"], [])) for p in P}
+hero_img = {p["slug"]: pick(*HERO.get(p["slug"], [])) or card_img[p["slug"]] for p in P}
 
-P = [
- dict(slug="atv-east-coast", kind="tour", name="ATV East Coast Adventures", short="Lighthouse, historic caves and wild goats on the untamed East Coast.",
-      price=140, unit="per vehicle", qty="Vehicles", img="341374.jpg", icon="atv", dur=2.5, durtxt="2½ hours", times=["09:00","13:00"], days=None,
-      age="18+ to drive (younger riders with an adult)", hot=True,
-      body=["Enjoy Bonaire on an action packed 2½ hour ride through the wild East Coast. You visit the lighthouse, the historic caves and more.",
-            "Keep a look out for wild goats, iguanas and donkeys along the way. The tour runs as a mix of ATVs and UTVs."],
-      route=["East Coast","Lagun Bay","Indian drawings","Historic caves","Spelonk Lighthouse"],
-      incl=["Local guide","Water bottle","Goggles and dust mask available as add-ons"],
-      wear=["Mouth and nose cover","Closed shoes, no flip flops","Eye protection","Long sleeves for sun"],
-      notes=["The tour runs with at least 4 vehicles across all bookings.","Cruise guests: exit the port, turn left along the tents, find the Rento Fun booth. The ride starts at Lagun.","Hotel guests: confirm your pickup 48 hours ahead."],
-      addons=["Goggles","Tube dust mask"]),
- dict(slug="utv-four-seater", kind="tour", name="UTV Four-Seater Excursion", short="The wild East Coast side by side. One machine for the whole crew.",
-      price=336, unit="per four-seater", qty="UTVs", img="341372.jpg", icon="atv", dur=2.5, durtxt="Half day", times=["09:00","13:00"], days=[0,1,2,3,4,5],
-      age="18+ to drive (younger riders with an adult)",
-      body=["Bonaire is famous for diving. The East Coast shows a wilder, more local side of the island.",
-            "Watch for shy donkeys and curious goats, take in the coast and stop at the historic lighthouse over the Caribbean Sea."],
-      route=["East Coast","Spelonk Lighthouse","Indian caves"],
-      incl=["Local guide","Water bottle","Goggles and dust mask available as add-ons"],
-      wear=["Mouth and nose cover","Closed shoes, no flip flops","Eye protection","Long sleeves for sun"],
-      notes=["Runs Monday to Saturday. Ask us about Sundays.","Hotel guests: confirm your pickup 48 hours ahead."],
-      addons=["Goggles","Tube dust mask"]),
- dict(slug="cruise-day-beach-escape", kind="tour", name="Classic Cruise Day Beach Escape", short="Lounge chair, umbrella, welcome drink. Ride there and back included.",
-      price=34, unit="per person", qty="Guests", img="317446.jpg", icon="star", dur=None, durtxt="Set by your ship", times=["Matched to my ship"], days=None,
-      age="All ages",
-      body=["Spend your port day in the Caribbean sun. Relax under palm trees with a lounge chair and umbrella.",
-            "A beachfront restaurant and bar are steps away for drinks and food."],
-      route=["Pickup at the cruise terminal","10 minute drive through Kralendijk","Time at the beach","Back to the cruise terminal"],
-      incl=["Round trip transport","Beach lounge chair and umbrella","One welcome drink"],
-      wear=["Swimwear","Beach footwear","Sunglasses","SeaPass, card, ship towel, reef-safe sunscreen"],
-      notes=["Meet 15 minutes before departure. Exit the terminal, turn left, find the Rento Fun tent.","Meeting time can shift with your ship's arrival."]),
- dict(slug="land-rover-off-road", kind="tour", name="Off-Road Land Rover Excursion", short="Open-air Land Rover to the caves, the drawings and the East Coast.",
-      price=35, unit="per person", qty="Guests", img="315123.jpg", icon="car", dur=None, durtxt="Ask us", times=["09:00","13:00"], days=None,
-      age="All ages",
-      body=["See Bonaire from an open-air Land Rover. Visit the Indian caves and drawings, then head to the East Coast.",
-            "No driving needed. Sit back and take in the scenery."],
-      route=["Lagun Bay","Indian drawings","Untamed East Coast","Spelonk Lighthouse","Bolivia plantation ruins"],
-      incl=["Local guide","Open-air Land Rover"], wear=["Closed shoes","Sunblock","Hat or cap"], notes=["Departure times are confirmed when we reply."]),
- dict(slug="party-bus-history-tour", kind="tour", name="Open-Air Party Bus, History & Beach", short="Flamingos, salt hills, slave huts and two hours at Sorobon Beach.",
-      price=37.5, unit="per person", qty="Guests", img=None, icon="bus", dur=None, durtxt="Half day", times=["Matched to my ship"], days=None,
-      age="All ages", art="sand",
-      body=["Built for cruise guests on our open-air party bus. A narrated drive in search of Bonaire's famous flamingos.",
-            "See the salt hills and the 19th-century slave huts, then cool off at Lac Bay Sorobon Beach. Groups up to 200 are welcome."],
-      route=["Pickup at the cruise terminal","Salt hills photo stop","White slave huts","The lighthouse","Pekelmeer flamingo sanctuary","Optional 2 hours at Sorobon Beach","Back to your ship"],
-      incl=["Water bottle","Free beach drop-off and pickup","Free salt rock sample"],
-      wear=["Swimsuit under your clothes","Towel and sunscreen","Flat, non-slip shoes"],
-      notes=["Bring your ticket voucher. We hand out wristbands at the tent left of the cruise terminal."]),
- dict(slug="washington-park-day-tour", kind="tour", name="Washington National Park Day Tour", short="A Land Rover safari through Rincon and the national park. Lunch included.",
-      price=95, unit="per person", qty="Guests", img=None, icon="park", dur=6, durtxt="About 6 hours", times=["09:00"], days=[6], minq=4, maxq=8,
-      age="All ages",
-      body=["A safari across the island, through Rincon, Bonaire's oldest settlement, and into Washington Slagbaai National Park.",
-            "Swim, snorkel, hike if you like, and feed the iguanas. Something for every age."],
-      route=["Drive through Rincon","Bird watching","Boka Slagbaai","Swim and snorkel","Optional hike","Feeding iguanas"],
-      incl=["Land Rover with guide","Light lunch and drinks"], wear=["Swimwear","Sun lotion","Towel"],
-      notes=["Sundays at 09:00. Minimum 4, maximum 8 guests. Other days on request.","Park entrance fee is not included (STINAPA nature fee)."]),
- dict(slug="private-highlights-tour", kind="tour", name="Bonaire Private Highlights Tour", short="Your family or group, your pace. History, culture and the best views.",
-      price=350, unit="per group", qty="Groups", img=None, icon="star", dur=None, durtxt="Tailored", times=["Morning","Afternoon"], days=None, maxq=1,
-      age="All ages", art="sand",
-      body=["Made for families and groups. A history and culture tour we tailor to what you want to see.",
-            "Local guides who know every corner of the island. Escape the crowd."],
-      route=["Fort Oranje","Salt Company","Old workers' slave huts","Panorama at Long Hill","Black and red mangrove forest","Historic Kralendijk"],
-      incl=["Private guide and vehicle","Route tailored to your group"], wear=["Comfortable shoes","Sunblock"], notes=[]),
- dict(slug="harley-davidson", kind="rent", name="Harley Davidson Tours & Rental", short="The paved side of Bonaire on a V-twin. Ride solo or with a guide.",
-      price=80, unit="from", qty="Bikes", img=None, icon="moto", dur=None, durtxt="By the day", times=["09:00"], days=None, intour=True,
-      age="18+ with a full licence",
-      body=["Some places are best seen from a motorcycle. A company built by riders, for riders."],
-      route=[], incl=["Harley Davidson motorcycle"],
-      wear=["Full valid driver's licence","Major credit card (Diners, Visa, Mastercard)","USD 1,000 security deposit"],
-      notes=["If your date or time is not listed, send a request. We confirm by hand."]),
- dict(slug="cruise-day-scooter", kind="rent", name="Cruise Day Scooter", short="Yamaha Zuma 50cc. Helmet, map and fuel included. Back by 16:00.",
-      price=50, unit="per scooter", qty="Scooters", img=None, icon="scooter", dur=None, durtxt="09:00 to 16:00", times=["09:00","10:00","11:00","12:00"], days=None,
-      age="21+ with motorcycle experience", hot=True, art="sand",
-      body=["Choose how long you want to ride. Our crew tells you the best places to go."],
-      route=[], incl=["Helmet","Map","Safety lock","Fuel","Third-party liability insurance"],
-      wear=["Valid driver's licence","Mastercard, Visa or Diners","USD 300 security deposit"],
-      notes=["Booth outside the cruise terminal, open 09:00 to 16:00. Return by 16:00.","No licence or declined card means no scooter, and one rental day is charged."]),
- dict(slug="bike-rental", kind="rent", name="Bike Rental", short="City bikes and pro mountain bikes.",
-      price=None, unit="ask for rates", qty="Bikes", img=None, icon="bike", dur=None, durtxt="By the day", times=["09:00","13:00"], days=None,
-      age="All ages",
-      body=["Flat coast roads, sea breeze, no rush. Pick a city bike or a pro mountain bike."],
-      route=[], incl=["City bike or pro mountain bike"], wear=["Water","Sunblock"], notes=[], models=["City bike","Pro mountain bike"]),
- dict(slug="mini-van", kind="rent", name="Mini Van Rental", short="Up to 11 passengers. One van for the whole group.",
-      price=120, unit="per day", qty="Days", img=None, icon="van", dur=None, durtxt="By the day", times=["09:00"], days=None,
-      age="Valid driver's licence", art="sand",
-      body=["Seats up to 11 passengers. Ideal for families and groups who want to explore together."],
-      route=[], incl=["Mini van, maximum 11 passengers"], wear=["Valid driver's licence"], notes=[]),
- dict(slug="private-transport", kind="transport", name="Private Executive Transport", short="Airport transfers, chauffeurs, point to point and event shuttles.",
-      price=85, unit="from", qty="Vehicles", img=None, icon="car", dur=None, durtxt="As needed", times=["Tell us in notes"], days=None,
-      age="All ages",
-      body=["Airport transfers: we track your flight and adjust to delays, then take you straight to your hotel.",
-            "Private chauffeurs by the hour, business vans for teams, point to point rides and shuttles for events of any size."],
-      route=[], incl=["Local, hand-picked drivers","Flight monitoring on airport pickups"], wear=[], notes=[]),
+SCENES = [
+ ("lagun", ["stock/east-coast.jpg"], "Where the trade winds hit land.",
+  "The windward coast is all surf, rock and cactus. No hotels. No crowds. Just the trail.", ["atv-east-coast","utv-four-seater","land-rover-off-road"]),
+ ("indian-drawings", ["stock/onima-trail.jpg"], "Old drawings at the end of a dirt track.",
+  "The Indian inscriptions at Onima. Getting there is half the fun.", ["atv-east-coast","land-rover-off-road"]),
+ ("caves", ["guests/atv-cave-stop.jpg"], "Park the ATV under the rock.",
+  "The caves near Spelonk. Keep a look out for goats, iguanas and donkeys.", ["atv-east-coast","utv-four-seater"]),
+ ("pekelmeer", ["stock/flamingos.jpg"], "Pink water. Pink birds.",
+  "The Pekelmeer is a flamingo sanctuary. The salt pans glow pink in the sun.", ["party-bus-history-tour"]),
+ ("salt-hills", ["stock/salt-hills-3.jpg", "stock/salt-hills.jpg"], "Hills made of salt.",
+  "White salt hills, the old slave huts and two centuries of island history.", ["party-bus-history-tour","private-highlights-tour"]),
+ ("willemstoren-lighthouse", ["stock/lighthouse.jpg"], "The lighthouse at the south tip.",
+  "Willemstoren stands where the salt pans meet the sea. Then it's beach time at Sorobon.", ["party-bus-history-tour"]),
+ ("boka-slagbaai", ["stock/washington-park-2.jpg"], "The north is a national park.",
+  "Rincon, flamingos, iguanas and Boka Slagbaai. A full day by Land Rover, lunch included.", ["washington-park-day-tour"]),
 ]
-BYSLUG = {p["slug"]: p for p in P}
 
-def url(p, r=""):
-    return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
-
-def money(v):
-    if v is None: return "Ask"
-    return f"${v:,.2f}".replace(".00","")
-
+def url(p, r=""): return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
+def money(v): return "Ask" if v is None else f"${v:,.2f}".replace(".00","")
 def price_html(p):
-    if p["price"] is None: return '<span class="price"><small>Rates</small>On request</span>'
-    return f'<span class="price"><small>From</small>{money(p["price"])}</span>'
-
-def ph(p, r):
-    if p.get("img"):
-        return f'<div class="ph"><img src="{r}img/{p["img"]}" alt="{E(p["name"])}" loading="lazy"></div>'
-    return f'<div class="ph art {p.get("art","")}">{ICONS[p["icon"]]}</div>'
+    return '<span class="price"><small>Rates</small>On request</span>' if p["price"] is None else f'<span class="price"><small>From</small>{money(p["price"])}</span>'
 
 def card(p, r):
-    chips = (['<span class="chip hot">Most booked</span>'] if p.get("hot") else []) + [f'<span class="chip">{E(p["durtxt"])}</span>']
-    return f'''<a class="tour" href="{url(p,r)}">{ph(p,r)}<div class="bd"><div class="meta">{"".join(chips)}</div>
-<h3>{E(p["name"])}</h3><p>{E(p["short"])}</p><div class="row">{price_html(p)}<span class="go">Book →</span></div></div></a>'''
+    im = card_img[p["slug"]]
+    ph = f'<img src="{r}img/{im}" alt="{E(p["name"])}" loading="lazy">' if im else ICONS[p["icon"]]
+    flag = '<span class="flag">Most booked</span>' if p.get("hot") else ""
+    return f'''<a class="tour reveal" href="{url(p,r)}"><div class="ph{"" if im else " art"}">{ph}{flag}<div class="mini-map" data-route="{p["slug"]}" hidden></div></div>
+<div class="bd"><span class="meta">{E(p["durtxt"])} · {E(p["unit"]) if p["price"] else "rates on request"}</span><h3>{E(p["name"])}</h3><p>{E(p["short"])}</p>
+<div class="row">{price_html(p)}<span class="go">Book →</span></div></div></a>'''
 
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0B2530"/><path d="M6 20c4-8 8-10 11-6s6 2 9-4" fill="none" stroke="#E05A24" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="11" r="2.2" fill="#EF7F95"/></svg>'
 NAV = [("tours.html","Tours"),("rentals.html","Rentals"),("cruise-passengers.html","Cruise passengers"),("transportation.html","Transport"),("faq.html","FAQ"),("contact.html","Contact")]
 
-def page(title, desc, body, r="", active="", slug=""):
+def page(title, desc, body, r="", active="", slug="", ogimg=None):
     nav = "".join(f'<a href="{r}{h}"{" class=on" if h==active else ""}>{t}</a>' for h,t in NAV)
     return f'''<!doctype html>
 <html lang="en">
@@ -147,28 +97,30 @@ def page(title, desc, body, r="", active="", slug=""):
 <meta name="robots" content="noindex, nofollow">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<meta name="theme-color" content="#0B2530">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}css/site.css?v={V}">
 </head>
 <body data-root="{r}" data-slug="{slug}">
 <header class="top"><div class="wrap">
-<a class="logo" href="{r}index.html">Rento<span>Fun</span></a>
+<a class="logo" href="{r}index.html">{LOGO}Rento<span>Fun</span></a>
 <nav class="nav" id="nav">{nav}</nav>
-<a class="btn sm" href="{r}tours.html">Book a tour</a>
+<a class="btn sm" href="{r}cruise-passengers.html">Plan my port day</a>
 <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 {body}
 <footer><div class="wrap">
-<div><a class="logo" href="{r}index.html">Rento<span style="color:#FFB48E">Fun</span></a>
-<p>Tours and rentals on Bonaire since 1999.<br>Kaya Djabou #10, Kralendijk. Booth at the cruise port.</p></div>
+<div><a class="logo" href="{r}index.html">{LOGO}Rento<span style="color:var(--flamingo)">Fun</span></a>
+<p>Tours and rentals on Bonaire since 1999.<br>Kaya Djabou #10, Kralendijk.<br>Booth left of the cruise terminal.</p></div>
 <div><h4>Tours</h4>{"".join(f'<a href="{url(p,r)}">{E(p["name"])}</a>' for p in P if p["kind"]=="tour")}</div>
 <div><h4>Rentals</h4>{"".join(f'<a href="{url(p,r)}">{E(p["name"])}</a>' for p in P if p["kind"]!="tour")}</div>
 <div><h4>Contact</h4><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a><a href="tel:+5997177790">+599 717 7790</a><a href="mailto:reservation@rentofun.com">reservation@rentofun.com</a><a href="https://www.tripadvisor.com/Attraction_Review-g147268-d24126552-Reviews-Rento_Fun_Adventures-Kralendijk_Bonaire.html">Tripadvisor</a><a href="https://www.facebook.com/profile.php?id=100090632093420">Facebook</a></div>
-<div class="fine">Concept by Salty Code Studio. Not the live Rento Fun website. Prices from rentofun.com, November 2026.</div>
+<div class="fine">Concept by Salty Code Studio. Not the live Rento Fun website. Prices from rentofun.com, November 2026. Landscape photos via Unsplash and Pexels. Guest photos from Rento Fun's own pages.</div>
 </div></footer>
-<script src="{r}js/data.js"></script>
-<script src="{r}js/app.js"></script>
+<script src="{r}js/data.js?v={V}"></script>
+<script src="{r}js/map-data.js?v={V}" onerror="window.RF_MAP=null"></script>
+<script src="{r}js/app.js?v={V}"></script>
 </body></html>'''
 
 def lis(items, cls="ticks"):
@@ -176,83 +128,103 @@ def lis(items, cls="ticks"):
 
 def product_page(p):
     r = "../"
-    hero = f'<div class="hero-ph"><img src="{r}img/{p["img"]}" alt="{E(p["name"])}"></div>' if p.get("img") else ""
-    sect = ""
-    if p["route"]: sect += f'<h2>{"The route" if p["kind"]=="tour" else "Stops"}</h2>' + lis(p["route"], "route")
-    if p["incl"]: sect += '<h2>Included</h2>' + lis(p["incl"])
-    if p["wear"]: sect += f'<h2>{"Bring and wear" if p["kind"]=="tour" else "What you need"}</h2>' + lis(p["wear"])
-    if p["notes"]: sect += "".join(f'<div class="note">{E(n)}</div>' for n in p["notes"])
     days = "Mon to Sat" if p["days"]==[0,1,2,3,4,5] else ("Sundays" if p["days"]==[6] else "Daily")
-    facts = f'''<div class="facts"><div><b>{E(p["durtxt"])}</b>Duration</div><div><b>{E(days)}</b>{E(", ".join(t for t in p["times"] if ":" in t) or "Flexible")}</div><div><b>{E(p["age"].split(" ")[0])}</b>{E(p["age"])}</div></div>'''
+    clock = ", ".join(t for t in p["times"] if ":" in t)
+    facts = [p["durtxt"], days + (f" · {clock}" if clock else ""), p["age"]]
     crumbs = {"tour":("tours.html","Tours"),"rent":("rentals.html","Rentals"),"transport":("transportation.html","Transport")}[p["kind"]]
-    body = f'''<main class="wrap">
-<div class="crumbs"><a href="{r}index.html">Home</a> / <a href="{r}{crumbs[0]}">{crumbs[1]}</a> / {E(p["name"])}</div>
-<div class="pagehead"><h1>{E(p["name"])}</h1><p>{E(p["short"])}</p></div>
-<div class="product"><article>{hero}{facts}<h2>About</h2>{"".join(f"<p>{E(b)}</p>" for b in p["body"])}{sect}</article>
-<aside class="book" id="book"></aside></div></main>'''
+    hi = hero_img[p["slug"]]
+    heroimg = f'<img class="bg" src="{r}img/{hi}" alt="">' + credit(hi) if hi else ""
+    own = [x for x in [card_img[p["slug"]]] if x and x != hi and not x.startswith("stock/")]
+    imgs = "".join('<img src="%simg/%s" alt="%s" loading="lazy">' % (r, x, E(p["name"])) for x in own)
+    gallery = f'<h2>On the trail</h2><div class="gallery">{imgs}</div>' if own else ""
+    route = ""
+    if p["route"]:
+        route = f'''<h2>{"The route" if p["kind"]=="tour" else "Stops"}</h2><div class="routebox"><div class="m" data-bigroute="{p["slug"]}"></div>{lis(p["route"], "route-list")}</div>'''
+    split = ""
+    if p["incl"] or p["wear"]:
+        split = f'''<div class="split"><div>{"<h2>Included</h2>"+lis(p["incl"]) if p["incl"] else ""}</div><div>{("<h2>"+("Bring and wear" if p["kind"]=="tour" else "What you need")+"</h2>"+lis(p["wear"])) if p["wear"] else ""}</div></div>'''
+    notes = "".join(f'<div class="note">{E(n)}</div>' for n in p["notes"])
+    body = f'''<section class="phero">{heroimg}<div class="wrap">
+<div class="crumbs"><a href="{r}index.html">Home</a> / <a href="{r}{crumbs[0]}">{crumbs[1]}</a></div>
+<h1>{E(p["name"])}</h1><p>{E(p["short"])}</p>
+<div class="facts">{"".join(f"<span>{E(f)}</span>" for f in facts)}<span>{"From "+money(p["price"])+" "+E(p["unit"]) if p["price"] else "Rates on request"}</span></div></div></section>
+<main class="wrap"><div class="product"><article>
+<h2>About</h2>{"".join(f"<p>{E(b)}</p>" for b in p["body"])}{route}{split}{notes}{gallery}
+</article><aside class="book" id="book"></aside></div></main>'''
     return page(f'{p["name"]} · Rento Fun Bonaire', p["short"], body, r, crumbs[0], p["slug"])
 
 def listing(fname, title, h1, lead, items, active):
     body = f'''<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / {E(title)}</div>
 <div class="pagehead"><h1>{h1}</h1><p>{E(lead)}</p></div>
-<div class="tours" style="padding-bottom:88px">{"".join(card(p,"") for p in items)}</div></main>'''
+<div class="tours" style="padding-bottom:96px">{"".join(card(p,"") for p in items)}</div></main>'''
     (ROOT/fname).write_text(page(f"{title} · Rento Fun Bonaire", lead, body, "", active))
 
 def home():
-    top = [BYSLUG[s] for s in ["atv-east-coast","utv-four-seater","cruise-day-beach-escape","land-rover-off-road"]]
-    rest = [BYSLUG[s] for s in ["party-bus-history-tour","washington-park-day-tour","private-highlights-tour","harley-davidson"]]
+    tours = [p for p in P if p["kind"]=="tour"]
+    picker = "".join(f'<button type="button" data-route="{p["slug"]}" aria-pressed="false"><span class="dot">{ICONS[p["icon"]]}</span><span><b>{E(p["name"].split(",")[0])}</b><small>{E(p["durtxt"])} · from {money(p["price"])}</small></span><span class="fitmark" hidden></span></button>' for p in tours)
+    scenes = ""
+    for stop, cands, h, line, slugs in SCENES:
+        im = pick(*cands)
+        if not im: continue
+        links = "".join(f'<a href="{url(BYSLUG[s])}">{E(BYSLUG[s]["name"])} →</a>' for s in slugs)
+        scenes += f'''<article class="stopcard" data-stopcard="{stop}"><div class="sc-ph"><img src="img/{im}" alt="" loading="lazy">{credit(im)}</div><div class="sc-bd">
+<div class="coord" data-stop="{stop}"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></div>
+<h3>{E(h)}</h3><p>{E(line)}</p><div class="on-tours">{links}</div></div></article>'''
+    guests = sorted(str(x.relative_to(IMG)) for x in (IMG/"guests").glob("*.jpg") if "selfie" not in x.name) if (IMG/"guests").exists() else []
+    own = guests + [x for x in ["341374.jpg","341372.jpg","317446.jpg","315123.jpg"] if (IMG/x).exists()]
+    reel = "".join(f'<figure><img src="img/{x}" alt="Rento Fun guests on tour" loading="lazy"></figure>' for x in own) * 2
     rentals = [BYSLUG[s] for s in ["cruise-day-scooter","harley-davidson","bike-rental","mini-van"]]
     body = f'''<section class="hero"><div class="wrap"><div>
-<h1>See the wild side of Bonaire. <em>Be back before your ship sails.</em></h1>
-<p class="lead">ATV, UTV and island tours from the cruise port. Local guides since 1999.</p>
-<div class="ctas"><a class="btn" href="tours.html">Pick a tour</a><a class="btn ghost" href="cruise-passengers.html">What fits my ship?</a></div>
-<div class="trust"><div><b>1999</b>on the island</div><div><b>$34</b>tours from</div><div><b>200+</b>seats for groups</div></div>
-</div><div class="collage"><figure class="a"><img src="img/341374.jpg" alt="ATV on the Bonaire East Coast"></figure>
-<figure class="b"><img src="img/341372.jpg" alt="Four-seater UTV excursion"></figure>
-<div class="tag"><b>Find the booth</b>Exit the cruise terminal, turn left along the tents. We're there.</div></div></div></section>
+<h1>The wild side of Bonaire. <em>Back before all aboard.</em></h1>
+<p class="lead">ATV, Land Rover and island tours from the cruise pier. Local guides since 1999.</p>
+<form class="dock" id="dock"><h2>When is your port day?</h2>
+<div class="row"><div><label for="dd">Date</label><input type="date" id="dd"></div>
+<div><label for="da">Ship docks</label><input type="time" id="da" value="08:00"></div>
+<div><label for="db">All aboard</label><input type="time" id="db" value="17:00"></div></div>
+<div class="out"><p><b id="fitcount">–</b><span id="fittext">tours fit your day</span></p><a class="btn" href="cruise-passengers.html" id="fitlink">See what fits</a></div></form>
+</div>
+<div><div class="mapcard" id="mapcard"><div class="maplegend"><div class="ttl" id="maptitle">Every route starts at the pier<small id="mapsub">Tap a tour to trace it. Tap a stop to see it.</small></div></div></div>
+<div class="picker" id="picker">{picker}</div>
+<div class="mapnote"><span id="mapnote">Pick a tour to see where it goes.</span><a id="maplink" href="tours.html">All tours →</a></div></div>
+</div></section>
 
-<section class="ship" id="cruise"><div class="wrap"><div>
-<h2>Your ship gives you a day. <em>We plan around it.</em></h2>
-<p>Tell us when you dock and when all aboard is. We show you which tours fit.</p>
-<p style="margin-top:28px"><a class="btn" href="cruise-passengers.html">Check my ship times</a></p></div>
-<div class="steps">
-<div class="step">{ICONS["bus"].replace("<svg","<svg")}<div><h3>Walk off the ship</h3><p>Turn left along the tents to the Rento Fun booth. Show your ticket.</p></div></div>
-<div class="step">{ICONS["atv"]}<div><h3>Ride the island</h3><p>A local guide takes you to the side most visitors never see.</p></div></div>
-<div class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Back at the pier</h3><p>Pickup and drop-off at the terminal on every cruise tour.</p></div></div>
-</div></div></section>
+<section class="stops"><div class="wrap stops-intro"><h2>The stops your ship <em>doesn't show you.</em></h2>
+<p>Bonaire is more than the reef. The other side of the island is dirt roads, salt and flamingos.</p></div>
+<div class="wrap stopsplit"><div class="stopmap" id="stopmap"></div><div class="stoplist">{scenes}</div></div></section>
 
-<section class="block"><div class="wrap"><div class="head"><h2>Tours</h2><p>Small groups, local guides, real prices up front.</p></div>
-<div class="tours">{"".join(card(p,"") for p in top)}</div>
-<div class="more">{"".join(f'<a class="mini" href="{url(p)}"><h3>{E(p["name"])}</h3><span>{E(p["short"])}</span><span><b>{"From "+money(p["price"]) if p["price"] else "Ask for rates"}</b></span></a>' for p in rest)}</div>
-<p style="margin-top:28px"><a class="btn ghost" href="tours.html">All tours</a></p></div></section>
+<section class="block" id="tours"><div class="wrap"><div class="head"><h2>Tours</h2><p>Small groups. Local guides. Real prices before you book.</p></div>
+<div class="tours">{"".join(card(p,"") for p in tours[:6])}</div>
+<p style="margin-top:28px"><a class="btn ghost" href="tours.html">All tours and the Harley ride</a></p></div></section>
 
-<section class="block rentals"><div class="wrap"><div class="head"><h2>Rentals</h2><p>Rather explore on your own? Pick your wheels.</p></div>
-<div class="rgrid">{"".join(f'<div class="rent">{ICONS[p["icon"]]}<h3>{E(p["name"])}</h3><p>{E(p["short"])}</p>{price_html(p)}<a href="{url(p)}">Reserve →</a></div>' for p in rentals)}</div></div></section>
+{f'<section class="guests"><div class="wrap head"><h2>Real riders. Real dust.</h2><p>Photos from our guests and our crew.</p></div><div class="reel">{reel}</div></section>' if own else ""}
+
+<section class="block rentals"><div class="wrap"><div class="head"><h2>Rentals</h2><p>Rather explore on your own? Pick your wheels near the pier.</p></div>
+<div class="rgrid">{"".join(f'<a class="rent reveal" href="{url(p)}">{ICONS[p["icon"]]}<h3>{E(p["name"])}</h3><p>{E(p["short"])}</p><div class="row">{price_html(p)}<span class="go">→</span></div></a>' for p in rentals)}</div></div></section>
 
 <section class="block wear"><div class="wrap"><div><h2>Dress for dust</h2><p>The East Coast is wild for a reason. Pack these and you'll love every bump.</p></div>
 <div class="kit">
-<div><svg viewBox="0 0 24 24"><path d="M7 3h10l1 18h-5l-1-9-1 9H6z"/></svg>Long sleeves</div>
-<div><svg viewBox="0 0 24 24"><path d="M3 15c3 0 4-5 9-5s6 5 9 5v3H3z"/></svg>Closed shoes</div>
-<div><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M10.5 12h3"/></svg>Eye protection</div>
-<div><svg viewBox="0 0 24 24"><path d="M4 9c4 2 12 2 16 0v5c-4 4-12 4-16 0z"/></svg>Mouth and nose cover</div>
-<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Sunblock</div>
-<div><svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v12H7V9l2-3z"/></svg>We bring the water</div>
+<div><span class="ic">{ICON("hoodie")}</span>Long sleeves</div>
+<div><span class="ic">{ICON("sneaker")}</span>Closed shoes</div>
+<div><span class="ic">{ICON("sunglasses")}</span>Eye protection</div>
+<div><span class="ic">{ICON("face-mask")}</span>Mouth and nose cover</div>
+<div><span class="ic">{ICON("sun")}</span>Sunblock</div>
+<div><span class="ic">{ICON("drop")}</span>We bring the water</div>
 </div></div></section>
 
-<section class="cta"><div class="wrap"><h2>Docking soon?</h2>
-<p>Send us your ship and date. We tell you what fits before you sail in.</p>
+<section class="cta"><svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60c100-40 200 40 300 0s200-40 300 0 200 40 300 0 200-40 300 0v60H0z" fill="#fff"/></svg>
+<div class="wrap"><h2>Docking soon?</h2><p>Send us your ship and date. We tell you what fits before you sail in.</p>
 <a class="btn" href="https://wa.me/{WA}?text={E("Hi Rento Fun! My ship docks in Bonaire on ")}">WhatsApp us</a>
-<a class="btn ghost" href="contact.html">Other ways to reach us</a></div></section>'''
+<a class="btn ghost" href="cruise-passengers.html">Plan my port day</a></div></section>'''
     (ROOT/"index.html").write_text(page("Rento Fun Adventures · Bonaire tours and rentals",
-        "ATV, UTV and island tours on Bonaire since 1999. Meet us at the cruise port booth. Scooter, bike and Harley rentals.", body))
+        "ATV, Land Rover and island tours on Bonaire since 1999. Meet us left of the cruise terminal. Scooter, bike and Harley rentals.", body))
 
 def cruise():
     body = f'''<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Cruise passengers</div>
-<div class="pagehead"><h1>What fits my ship?</h1><p>Enter your port day. We check every tour against your all-aboard time, with an hour of margin.</p></div>
+<div class="pagehead"><h1>What fits my ship?</h1><p>Enter your port day. We check every tour against all aboard, with an hour of margin.</p></div>
 <form class="planner" id="planner">
-<div class="fld"><label for="pd">Port day</label><input type="date" id="pd" required></div>
-<div class="fld"><label for="pa">Ship docks</label><input type="time" id="pa" value="08:00" required></div>
-<div class="fld"><label for="pb">All aboard</label><input type="time" id="pb" value="17:00" required></div>
+<div><label for="pd">Port day</label><input type="date" id="pd" required></div>
+<div><label for="pa">Ship docks</label><input type="time" id="pa" value="08:00" required></div>
+<div><label for="pb">All aboard</label><input type="time" id="pb" value="17:00" required></div>
 <button class="btn" type="submit">Show my options</button></form>
 <div class="fit" id="fit" style="padding-bottom:40px"></div>
 <div class="two"><div class="card"><h3>Find the booth</h3><p>Exit the cruise terminal and turn left, from either terminal. Walk along the tents to the Rento Fun booth. Show your ticket and get your wristband.</p></div>
@@ -273,7 +245,7 @@ FAQ = [
 def faq():
     body = f'''<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / FAQ</div>
 <div class="pagehead"><h1>Questions</h1><p>Still stuck? WhatsApp us on {PHONE}. We answer fast.</p></div>
-<div style="max-width:820px;padding-bottom:88px">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in FAQ)}</div></main>'''
+<div style="max-width:820px;padding-bottom:96px">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in FAQ)}</div></main>'''
     (ROOT/"faq.html").write_text(page("FAQ · Rento Fun Bonaire", "Meeting point, ages, deposits and what to wear.", body, "", "faq.html"))
 
 def contact():
@@ -282,7 +254,7 @@ def contact():
 <div class="two"><div class="card"><h3>Send a message</h3>
 <form id="contactform"><div class="fld"><label for="cn">Name</label><input id="cn" required autocomplete="name"></div>
 <div class="fld"><label for="cm">How can we help?</label><textarea id="cm" rows="5" required placeholder="Ship name, date, group size..."></textarea></div>
-<button class="btn" type="submit" style="border:0;cursor:pointer">Send on WhatsApp</button></form></div>
+<button class="btn" type="submit">Send on WhatsApp</button></form></div>
 <div class="card"><h3>Reach us</h3><ul class="ticks">
 <li>WhatsApp <a href="https://wa.me/{WA}">{PHONE}</a></li>
 <li>Phone <a href="tel:+5997177790">+599 717 7790</a>, <a href="tel:+5997172408">717 2408</a>, <a href="tel:+5997177166">717 7166</a></li>
@@ -294,19 +266,25 @@ def contact():
 
 def main():
     (ROOT/"tour").mkdir(exist_ok=True); (ROOT/"rent").mkdir(exist_ok=True)
-    (ROOT/"js"/"data.js").write_text("window.RF=" + json.dumps({"wa":WA,"products":P}, ensure_ascii=False) + ";\n")
-    for p in P:
-        (ROOT/url(p)).write_text(product_page(p))
+    data = [dict(p, img=card_img[p["slug"]]) for p in P]
+    SP = {k: pick(*v) for k, v in {
+        "cruise-pier": ["stock/kralendijk-2.jpg"], "kralendijk": ["stock/kralendijk.jpg"], "fort-oranje": ["stock/kralendijk.jpg"],
+        "lagun": ["stock/east-coast.jpg"], "lagun-departure": ["guests/fleet-lineup.jpg"], "indian-drawings": ["stock/onima-trail.jpg"],
+        "caves": ["guests/atv-cave-stop.jpg"], "willemstoren-lighthouse": ["stock/lighthouse.jpg"], "bolivia-plantation": ["stock/kunuku.jpg"],
+        "pekelmeer": ["stock/flamingos.jpg"], "salt-hills": ["stock/salt-hills-3.jpg"], "slave-huts": ["stock/slave-huts.jpg"],
+        "seru-largu": ["stock/seru-largu.jpg"], "washington-park-gate": ["stock/washington-park.jpg"], "boka-slagbaai": ["stock/washington-park-2.jpg"],
+        "te-amo-beach": ["317446.jpg"],
+    }.items()}
+    (ROOT/"js"/"data.js").write_text("window.RF=" + json.dumps({"wa":WA,"products":data}, ensure_ascii=False) + ";\nwindow.RF_STOP_PHOTOS=" + json.dumps({k:v for k,v in SP.items() if v}) + ";\n")
+    for p in P: (ROOT/url(p)).write_text(product_page(p))
     home()
-    listing("tours.html","Tours","Tours",
-            "Off-road, on the bus or by the beach. Every tour starts at the cruise port or your hotel.",
+    listing("tours.html","Tours","Tours","Off-road, on the bus or by the beach. Every tour starts at the cruise pier or your hotel.",
             [p for p in P if p["kind"]=="tour" or p.get("intour")], "tours.html")
-    listing("rentals.html","Rentals","Rentals","Scooters, bikes, Harleys and vans. Pick up near the pier.",
-            [p for p in P if p["kind"]=="rent"], "rentals.html")
+    listing("rentals.html","Rentals","Rentals","Scooters, bikes, Harleys and vans. Pick up near the pier.", [p for p in P if p["kind"]=="rent"], "rentals.html")
     listing("transportation.html","Transport","Transport","Airport transfers, private drivers and shuttles for any group size.",
             [BYSLUG["private-transport"], BYSLUG["mini-van"]], "transportation.html")
     cruise(); faq(); contact()
-    print("built", len(P), "product pages + 7 pages")
+    print("built", len(P), "product pages + 7 pages |", sum(1 for v in card_img.values() if v), "card photos |", sum(1 for v in hero_img.values() if v), "hero photos")
 
 if __name__ == "__main__":
     main()

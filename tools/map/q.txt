@@ -1,0 +1,4 @@
+[out:json][timeout:90];
+(nwr["name"~"Spelonk|Onima|Bolivia|Slagbaai|Washington|Lagun|Pink Beach|Cargill|Salt|Mangrove|Cruise|Pier|Fort Oranje|Seru Largu|Cave|Grotto|Lac Bay|Gotomeer|Pekelmeer|Slave|Witte|Willemstoren|Kunuku|Rooi|Kralendijk",i](11.98,-68.45,12.33,-68.18);
+nwr["historic"](11.98,-68.45,12.33,-68.18);nwr["tourism"~"viewpoint|attraction"](11.98,-68.45,12.33,-68.18););
+out center tags;

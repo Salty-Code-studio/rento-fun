@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>map preview</title>
+<style>body{margin:0;background:#e9f3f6;font:12px sans-serif}svg{width:1200px;height:auto;display:block}</style>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../js/map-data.js"></script>
+<script>
+const M=window.RF_MAP,s=document.getElementById('s'),N='http://www.w3.org/2000/svg';
+s.setAttribute('viewBox',M.viewBox);
+function add(t,a,txt){const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;s.appendChild(e);return e}
+M.land.forEach(d=>add('path',{d,fill:'#f1e2bf',stroke:'#b89d62','stroke-width':1.5}));
+M.water.forEach(d=>add('path',{d,fill:'#cfe3ea',stroke:'none'}));
+const cols=['#e63946','#2a9d8f','#e76f51','#6a4c93','#1d3557','#f4a261','#118ab2'];
+Object.entries(M.routes).forEach(([k,r],i)=>add('path',{d:r.d,fill:'none',stroke:cols[i],'stroke-width':3,opacity:.85}));
+Object.values(M.stops).forEach(p=>{add('circle',{cx:p.x,cy:p.y,r:4,fill:'#111'});add('text',{x:p.x+6,y:p.y-5,'font-size':12,stroke:'#fff','stroke-width':3,'paint-order':'stroke'},p.name)});
+Object.keys(M.routes).forEach((k,i)=>{add('rect',{x:20,y:20+i*18,width:14,height:8,fill:cols[i]});add('text',{x:40,y:28+i*18,'font-size':12},k)});
+</script>

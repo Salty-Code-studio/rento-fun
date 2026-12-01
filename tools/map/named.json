@@ -1,0 +1,1851 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-01T19:41:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 50034650,
+  "lat": 12.1472869,
+  "lon": -68.2740206,
+  "tags": {
+    "alt_name": "Kralendijk",
+    "capital": "8",
+    "int_name": "Kralendijk",
+    "is_capital": "territory",
+    "name": "Kralendijk",
+    "name:ar": "كراليندايك",
+    "name:az": "Kralendeyk",
+    "name:be": "Кралендэйк",
+    "name:bg": "Кралендайк",
+    "name:de": "Kralendijk",
+    "name:el": "Κράλεντεϊκ",
+    "name:en": "Kralendijk",
+    "name:fa": "کرالن‌دیک",
+    "name:fr": "Kralendijk",
+    "name:hu": "Kralendijk",
+    "name:hy": "Կրալենդիյկ",
+    "name:ja": "クラレンダイク",
+    "name:ka": "კრალენდეიკი",
+    "name:kk": "Кралендейк",
+    "name:ko": "크랄렌데이크",
+    "name:ky": "Кралендейк",
+    "name:lt": "Kralendeikas",
+    "name:lv": "Krālendeika",
+    "name:mk": "Кралендајк",
+    "name:nl": "Kralendijk",
+    "name:no": "Kralendijk",
+    "name:pl": "Kralendijk",
+    "name:ru": "Кралендейк",
+    "name:sr": "Кралендајк",
+    "name:sv": "Kralendijk",
+    "name:th": "กราเลินไดก์",
+    "name:tr": "Kralendijk",
+    "name:uk": "Кралендейк",
+    "name:ur": "کرالندیک",
+    "name:uz": "Kralendeyk",
+    "name:zh": "克拉伦代克",
+    "note:capital": "Bonaire is a subset (type Special municipality) of Bonaire, Sint Eustatius and Saba which is admin_level=8",
+    "place": "town",
+    "population": "12531",
+    "wikidata": "Q331584",
+    "wikipedia": "nl:Kralendijk"
+  }
+},
+{
+  "type": "node",
+  "id": 313790239,
+  "lat": 12.1033412,
+  "lon": -68.2316259,
+  "tags": {
+    "created_by": "Potlatch 0.10f",
+    "name": "Lac Bay",
+    "natural": "bay"
+  }
+},
+{
+  "type": "node",
+  "id": 540032959,
+  "lat": 12.1936531,
+  "lon": -68.2721008,
+  "tags": {
+    "3dmr": "51",
+    "amenity": "place_of_worship",
+    "historic": "monument",
+    "name": "Seru Largu",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "node",
+  "id": 540032960,
+  "lat": 12.1935954,
+  "lon": -68.2721035,
+  "tags": {
+    "name": "Seru Largu",
+    "source": "KG Ground Survey 2015",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 540032961,
+  "lat": 12.3049287,
+  "lon": -68.3760885,
+  "tags": {
+    "historic": "ruins",
+    "man_made": "lighthouse",
+    "name": "Seru Bentana Lighthouse",
+    "seamark:light:1:character": "Fl",
+    "seamark:light:1:colour": "white",
+    "seamark:light:1:group": "4",
+    "seamark:light:1:height": "44",
+    "seamark:light:1:period": "22",
+    "seamark:light:1:range": "15",
+    "seamark:light:1:sector_end": "73",
+    "seamark:light:1:sector_start": "69.5",
+    "seamark:light:reference": "J 6416",
+    "seamark:name": "Ceru Bentana",
+    "seamark:type": "light_major",
+    "tourism": "viewpoint",
+    "wikidata": "Q58035221"
+  }
+},
+{
+  "type": "node",
+  "id": 540034414,
+  "lat": 12.0283185,
+  "lon": -68.2373018,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Willemstoren Lighthouse",
+    "seamark:light:1:character": "Fl",
+    "seamark:light:1:colour": "white",
+    "seamark:light:1:height": "23",
+    "seamark:light:1:period": "9",
+    "seamark:light:1:range": "13",
+    "seamark:light:1:sector_end": "147",
+    "seamark:light:1:sector_start": "203",
+    "seamark:light:1:sequence": "0.1+(8.9)",
+    "seamark:light:reference": "J 6411",
+    "seamark:name": "Lacre Punt",
+    "seamark:type": "light_minor",
+    "wikidata": "Q28364957"
+  }
+},
+{
+  "type": "node",
+  "id": 540059570,
+  "lat": 12.2322506,
+  "lon": -68.3706887,
+  "tags": {
+    "access": "yes",
+    "fee": "no",
+    "name": "Goto Lake viewpoint",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 635094207,
+  "lat": 12.1716760,
+  "lon": -68.2893863,
+  "tags": {
+    "historic": "wreck",
+    "name": "La Machaca",
+    "seamark:type": "wreck",
+    "sport": "scuba_diving",
+    "wreck:depth": "10m"
+  }
+},
+{
+  "type": "node",
+  "id": 635881808,
+  "lat": 12.1037524,
+  "lon": -68.2901176,
+  "tags": {
+    "historic": "wreck",
+    "name": "Hilma Hooker",
+    "seamark:type": "wreck",
+    "sport": "scuba_diving",
+    "wikidata": "Q1618842",
+    "wreck:date_commissioned": "1951",
+    "wreck:date_sunk": "1984-09-12",
+    "wreck:depth": "30m",
+    "wreck:gross_tonnage": "1027",
+    "wreck:length": "236"
+  }
+},
+{
+  "type": "node",
+  "id": 646742860,
+  "lat": 12.1302791,
+  "lon": -68.2325594,
+  "tags": {
+    "addr:housenumber": "101",
+    "addr:street": "Kaminda Lac",
+    "name": "Butterfly Farm Bonaire",
+    "opening_hours": "Tu-Su 09:00-17:00",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction",
+    "website": "www.butterflyfarmbonaire.org"
+  }
+},
+{
+  "type": "node",
+  "id": 663869394,
+  "lat": 12.0276628,
+  "lon": -68.2367651,
+  "tags": {
+    "name": "Willemstoren Lighthouse",
+    "source": "http://www.dive-links.com/tauchplatz.php?id=367",
+    "sport": "scuba_diving",
+    "website": "https://www.shorediving.com/Earth/ABC/BonaireS/Willemstoren_Lighthouse/index.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 663869397,
+  "lat": 12.0260699,
+  "lon": -68.2515176,
+  "tags": {
+    "historic": "wreck",
+    "name": "Red Slave",
+    "seamark:type": "wreck",
+    "source": "http://www.dive-links.com/tauchplatz.php?id=372",
+    "sport": "scuba_diving",
+    "website": "https://www.shorediving.com/Earth/ABC/BonaireS/Red_Slave/index.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 663869401,
+  "lat": 12.0835942,
+  "lon": -68.2819519,
+  "tags": {
+    "name": "Salt Pier",
+    "note": "Not allowed to access when there's a ship at the pier",
+    "sport": "scuba_diving",
+    "website": "https://www.shorediving.com/Earth/ABC/BonaireS/Salt_Pier/index.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 663869403,
+  "lat": 12.0796950,
+  "lon": -68.2806859,
+  "tags": {
+    "name": "Salt City",
+    "sport": "scuba_diving",
+    "website": "https://www.zentacle.com/Beach/1301/salt-city"
+  }
+},
+{
+  "type": "node",
+  "id": 663869404,
+  "lat": 12.0628465,
+  "lon": -68.2822351,
+  "tags": {
+    "name": "Pink Beach",
+    "source": "http://www.dive-links.com/tauchplatz.php?id=359",
+    "sport": "scuba_diving",
+    "website": "https://www.shorediving.com/Earth/ABC/BonaireS/Pink_Beach/index.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 663869408,
+  "lat": 12.0575572,
+  "lon": -68.2812043,
+  "tags": {
+    "name": "White Slave",
+    "scuba_diving:divespot": "yes",
+    "scuba_diving:entry": "shore",
+    "sport": "scuba_diving",
+    "website": "https://www.divers-guide.com/en/dive-spots/white-slave"
+  }
+},
+{
+  "type": "node",
+  "id": 663869419,
+  "lat": 12.2646664,
+  "lon": -68.4135635,
+  "tags": {
+    "name": "Boka Slagbaai",
+    "sport": "scuba_diving",
+    "website": "https://www.divers-guide.com/en/dive-spots/boka-slagbaai"
+  }
+},
+{
+  "type": "node",
+  "id": 857054376,
+  "lat": 12.2487064,
+  "lon": -68.3092612,
+  "tags": {
+    "name": "Mati Mati",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 857054401,
+  "lat": 12.2491567,
+  "lon": -68.3104810,
+  "tags": {
+    "name": "Marca Indian Inscriptions",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 857054405,
+  "lat": 12.2581800,
+  "lon": -68.3231617,
+  "tags": {
+    "name": "Piedra di Bonaire",
+    "natural": "rock",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 2936588676,
+  "lat": 12.2955156,
+  "lon": -68.3576694,
+  "tags": {
+    "name": "Suplado (blowhole)",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2936588677,
+  "lat": 12.1803927,
+  "lon": -68.2096651,
+  "tags": {
+    "name": "Punto Blanco",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3258954979,
+  "lat": 12.1163183,
+  "lon": -68.2208799,
+  "tags": {
+    "name": "Mangrove Info Center",
+    "phone": "+599 780 5353",
+    "tourism": "attraction",
+    "website": "https://mangrovecenter.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3286804229,
+  "lat": 12.2643026,
+  "lon": -68.4136608,
+  "tags": {
+    "name": "Slagbaai",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3658674356,
+  "lat": 12.1609281,
+  "lon": -68.2226913,
+  "tags": {
+    "name": "Kunuku Di Mamai Rosa",
+    "place": "farm"
+  }
+},
+{
+  "type": "node",
+  "id": 3675116157,
+  "lat": 12.1534170,
+  "lon": -68.2784809,
+  "tags": {
+    "name": "Klein Bonaire Watertaxi",
+    "tourism": "attraction",
+    "website": "https://www.watertaxikleinbonaire.com/nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 3698426243,
+  "lat": 12.2497029,
+  "lon": -68.3110791,
+  "tags": {
+    "name": "Marca Indian Inscriptions",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4282959492,
+  "lat": 12.2707232,
+  "lon": -68.3365686,
+  "tags": {
+    "name": "Playa Grandi",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4283055253,
+  "lat": 12.2533215,
+  "lon": -68.3114481,
+  "tags": {
+    "name": "Boka Onima",
+    "source": "bing",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4283094398,
+  "lat": 12.2495717,
+  "lon": -68.3163991,
+  "tags": {
+    "name": "Kaomati",
+    "source": "bing",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4283205570,
+  "lat": 12.2463200,
+  "lon": -68.3476605,
+  "tags": {
+    "name": "Pos shon leu",
+    "source": "bing",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4499390303,
+  "lat": 12.2711469,
+  "lon": -68.3375355,
+  "tags": {
+    "name": "Panorama East Coast",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4848642699,
+  "lat": 12.1724168,
+  "lon": -68.2076752,
+  "tags": {
+    "name": "Blowhole",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5404389221,
+  "lat": 12.2124769,
+  "lon": -68.3127942,
+  "tags": {
+    "name": "Cave Tree",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5408268311,
+  "lat": 12.1469110,
+  "lon": -68.2765371,
+  "tags": {
+    "addr:street": "Kaya C.E.B. Hellmund",
+    "name": "South Pier Mall",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 5412979122,
+  "lat": 12.2214065,
+  "lon": -68.3239043,
+  "tags": {
+    "name": "Cave",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5426862622,
+  "lat": 12.1484931,
+  "lon": -68.2746118,
+  "tags": {
+    "addr:housenumber": "1a",
+    "amenity": "car_rental",
+    "email": "info@bonairecruisers.com",
+    "internet_access": "wlan",
+    "name": "Bonaire Cruisers Rentals",
+    "name:en": "Bonaire Cruisers Rentals",
+    "name:nl": "Bonaire Cruisers Rentals",
+    "opening_hours": "Mo-Sa 09:00-17:00",
+    "phone": "+5997822833",
+    "website": "https://bonairecruisers.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6009922641,
+  "lat": 12.1643416,
+  "lon": -68.2845991,
+  "tags": {
+    "addr:city": "Kralendijk",
+    "addr:housenumber": "71",
+    "addr:street": "Kaya Gobernador N. Debrot",
+    "description": "Private sailing charters en shore excursions on the most spacious monohull of Bonaire. Visit www.solobonsailing.com for more info.",
+    "email": "info@solobonsailing.com",
+    "name": "SoloBon Sailing",
+    "operator": "SoloBon B.V.",
+    "phone": "+599 7002333",
+    "tourism": "attraction",
+    "website": "https://www.solobonsailing.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6369337986,
+  "lat": 12.2186853,
+  "lon": -68.2171144,
+  "tags": {
+    "name": "Spelonk Cave",
+    "name:nl": "Spelonk Grotten",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6369338085,
+  "lat": 12.1534972,
+  "lon": -68.2785435,
+  "tags": {
+    "addr:housenumber": "24",
+    "addr:street": "Kaya J.N.E. Craane",
+    "email": "info@sailingcharterbonaire.com",
+    "name": "Sailing Charter Bonaire",
+    "name:en": "Sailing Charter Bonaire",
+    "name:nl": "Sailing Charter Bonaire",
+    "opening_hours": "24/7",
+    "phone": "+5997707008",
+    "tourism": "attraction",
+    "website": "https://www.sailingcharterbonaire.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6388286086,
+  "lat": 12.2063167,
+  "lon": -68.2803916,
+  "tags": {
+    "name": "Aletta's Goat Farm",
+    "shop": "cheese",
+    "tourism": "attraction",
+    "website": "https://semperkontentu.wixsite.com/goatcheese"
+  }
+},
+{
+  "type": "node",
+  "id": 7252039085,
+  "lat": 12.2341314,
+  "lon": -68.2827306,
+  "tags": {
+    "name:de": "Strandsegeln",
+    "name:en": "Bonaire Landsailing Adventured",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 7261999485,
+  "lat": 12.2798690,
+  "lon": -68.3981386,
+  "tags": {
+    "name": "Put Bronswinkel",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9833781619,
+  "lat": 12.1472782,
+  "lon": -68.2774353,
+  "tags": {
+    "name": "Cruise Ship Terminal",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 9949120851,
+  "lat": 12.1558213,
+  "lon": -68.2750987,
+  "tags": {
+    "name": "Kralendijk",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 10015028117,
+  "lat": 12.1572246,
+  "lon": -68.2028026,
+  "tags": {
+    "historic": "memorial",
+    "name": "Sterke Yerke",
+    "website": "https://sterkeyerke.nl",
+    "wikidata": "Q13138033"
+  }
+},
+{
+  "type": "node",
+  "id": 10271499282,
+  "lat": 12.2319421,
+  "lon": -68.3819911,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10708052106,
+  "lat": 12.1958531,
+  "lon": -68.2913328,
+  "tags": {
+    "email": "maurice.dfi@live.nl",
+    "name": "Kas di Kunuku",
+    "phone": "+31 6 53868853",
+    "tourism": "chalet",
+    "website": "https://www.kasdikunuku.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10937883399,
+  "lat": 12.2332883,
+  "lon": -68.3631834,
+  "tags": {
+    "description": "View of Goto Lake",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10937936762,
+  "lat": 12.2675374,
+  "lon": -68.3498923,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10937936767,
+  "lat": 12.2680930,
+  "lon": -68.3502517,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10976939180,
+  "lat": 12.2984031,
+  "lon": -68.3608962,
+  "tags": {
+    "historic": "yes",
+    "man_made": "water_well"
+  }
+},
+{
+  "type": "node",
+  "id": 10979460655,
+  "lat": 12.1676385,
+  "lon": -68.3133278,
+  "tags": {
+    "historic": "ruins",
+    "name": "Kas Di Korentin"
+  }
+},
+{
+  "type": "node",
+  "id": 10995580271,
+  "lat": 12.1935125,
+  "lon": -68.2704786,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11005598056,
+  "lat": 12.2642065,
+  "lon": -68.4142663,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11006243893,
+  "lat": 12.1574297,
+  "lon": -68.2331272,
+  "tags": {
+    "name": "Bara di Karta Hill",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11006259202,
+  "lat": 12.1632565,
+  "lon": -68.2289389,
+  "tags": {
+    "name": "Kunuku di Sur Swinda",
+    "place": "farm"
+  }
+},
+{
+  "type": "node",
+  "id": 11010890533,
+  "lat": 12.1498430,
+  "lon": -68.2770575,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Ter herdenking van onze gevallenen in de Tweede Wereldoorlog 1940-1945.",
+    "memorial": "war_memorial",
+    "name": "War Monument",
+    "subject:wikidata": "Q362"
+  }
+},
+{
+  "type": "node",
+  "id": 11019787917,
+  "lat": 12.1508451,
+  "lon": -68.2756940,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "statue",
+    "name": "Simón Bolívar Statue",
+    "subject:wikidata": "Q8605"
+  }
+},
+{
+  "type": "node",
+  "id": 11049718352,
+  "lat": 12.1754525,
+  "lon": -68.2159866,
+  "tags": {
+    "name": "Red Hill",
+    "natural": "hill",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11049744492,
+  "lat": 12.1736160,
+  "lon": -68.2101339,
+  "tags": {
+    "name": "Boka Washikemba",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11055486090,
+  "lat": 12.1531758,
+  "lon": -68.2732315,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "statue",
+    "name": "Fraternan di Tilburg",
+    "name:nl": "Fraters van Tilburg"
+  }
+},
+{
+  "type": "node",
+  "id": 11055486091,
+  "lat": 12.1488672,
+  "lon": -68.2758544,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "bust",
+    "name": "Betico Croes Monument",
+    "subject:wikidata": "Q2099297"
+  }
+},
+{
+  "type": "node",
+  "id": 11055578273,
+  "lat": 12.1495077,
+  "lon": -68.2770076,
+  "tags": {
+    "description": "The monument is a bench in the form of the letter W.",
+    "historic": "memorial",
+    "memorial": "bench",
+    "name": "Welcome & Wilhelmina Monument",
+    "start_date": "1923",
+    "subject:wikidata": "Q150747"
+  }
+},
+{
+  "type": "node",
+  "id": 11055578274,
+  "lat": 12.1500423,
+  "lon": -68.2769915,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Ter herinnering aan het 300 jarig Nederlandsch gezag",
+    "memorial": "plaque",
+    "name": "Van Walbeeck Monument",
+    "start_date": "1934",
+    "subject:wikidata": "Q1987609"
+  }
+},
+{
+  "type": "node",
+  "id": 11055578275,
+  "lat": 12.1500112,
+  "lon": -68.2769754,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "plaque",
+    "name": "Eleanor Roosevelt Monument",
+    "start_date": "1982",
+    "subject:wikidata": "Q83396"
+  }
+},
+{
+  "type": "node",
+  "id": 11055578276,
+  "lat": 12.1502700,
+  "lon": -68.2766981,
+  "tags": {
+    "historic": "time_capsule",
+    "name": "Lions Club Time Capsule"
+  }
+},
+{
+  "type": "node",
+  "id": 11092067427,
+  "lat": 12.2086219,
+  "lon": -68.3191859,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11092067493,
+  "lat": 12.2113102,
+  "lon": -68.3237627,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11112534184,
+  "lat": 12.2339573,
+  "lon": -68.3403426,
+  "tags": {
+    "direction": "E",
+    "name": "Altamira UnJo (Panorama Rincon)",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11112545359,
+  "lat": 12.2335851,
+  "lon": -68.3477520,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11112629215,
+  "lat": 12.2728680,
+  "lon": -68.3456256,
+  "tags": {
+    "historic": "yes",
+    "man_made": "water_well",
+    "name": "Pos di Undomigu na Barbona di Kunuku Blanku"
+  }
+},
+{
+  "type": "node",
+  "id": 11112629258,
+  "lat": 12.2752457,
+  "lon": -68.3447523,
+  "tags": {
+    "historic": "yes",
+    "man_made": "water_well",
+    "name": "Pos di Undomigu Riba Klips"
+  }
+},
+{
+  "type": "node",
+  "id": 11112629273,
+  "lat": 12.2792529,
+  "lon": -68.3460045,
+  "tags": {
+    "natural": "blowhole",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 11112629321,
+  "lat": 12.2770704,
+  "lon": -68.3490385,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11302382069,
+  "lat": 12.2768430,
+  "lon": -68.4144402,
+  "tags": {
+    "name": "Bise Morto",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 12601819501,
+  "lat": 12.2110754,
+  "lon": -68.3242570,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13022370169,
+  "lat": 12.1538645,
+  "lon": -68.2777511,
+  "tags": {
+    "addr:housenumber": "43C",
+    "addr:street": "Kaya Grandi",
+    "name": "Crooij & Flipse",
+    "office": "insurance",
+    "website": "https://cfverzekeringen.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13078582462,
+  "lat": 12.1356991,
+  "lon": -68.2517862,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Kunuku Allee"
+  }
+},
+{
+  "type": "node",
+  "id": 13365895001,
+  "lat": 12.2473247,
+  "lon": -68.3129418,
+  "tags": {
+    "historic": "ruins",
+    "name": "Ruta Onima"
+  }
+},
+{
+  "type": "node",
+  "id": 14309310136,
+  "lat": 12.2469835,
+  "lon": -68.3121841,
+  "tags": {
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 14311326104,
+  "lat": 12.2324527,
+  "lon": -68.3708365,
+  "tags": {
+    "access": "yes",
+    "fee": "no",
+    "name": "Goto Lake viewpoint",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 14313609254,
+  "lat": 12.2295348,
+  "lon": -68.3699889,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "way",
+  "id": 25538204,
+  "center": {
+    "lat": 12.1723036,
+    "lon": -68.2403250
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "Kaminda Lagun",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 26295762,
+  "center": {
+    "lat": 12.1500117,
+    "lon": -68.2776122
+  },
+  "tags": {
+    "access": "permissive",
+    "highway": "service",
+    "name": "Town Pier",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 26326561,
+  "center": {
+    "lat": 12.0835408,
+    "lon": -68.2835121
+  },
+  "tags": {
+    "man_made": "pier",
+    "name": "Salt pier"
+  }
+},
+{
+  "type": "way",
+  "id": 50072762,
+  "center": {
+    "lat": 12.0822927,
+    "lon": -68.2831836
+  },
+  "tags": {
+    "man_made": "pier",
+    "name": "Salt pier"
+  }
+},
+{
+  "type": "way",
+  "id": 315178065,
+  "center": {
+    "lat": 12.2431127,
+    "lon": -68.3188708
+  },
+  "tags": {
+    "alt_name": "Kaminda di Rincon",
+    "highway": "secondary",
+    "maxspeed": "60",
+    "name": "Kaminda di Onima",
+    "source": "KG Ground Survey 2015",
+    "surface": "asphalt",
+    "zone:traffic": "BQ-BO:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 315178070,
+  "center": {
+    "lat": 12.2456134,
+    "lon": -68.3085994
+  },
+  "tags": {
+    "alt_name": "Kaminda di Rincon",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "Kaminda di Onima",
+    "surface": "asphalt",
+    "zone:traffic": "BQ-BO:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 315184337,
+  "center": {
+    "lat": 12.1622249,
+    "lon": -68.2631232
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Kaminda Lagun",
+    "surface": "asphalt",
+    "zone:traffic": "BQ-BO:urban"
+  }
+},
+{
+  "type": "way",
+  "id": 317179936,
+  "center": {
+    "lat": 12.1155615,
+    "lon": -68.2273943
+  },
+  "tags": {
+    "name": "Mangrove",
+    "natural": "wetland",
+    "wetland": "mangrove"
+  }
+},
+{
+  "type": "way",
+  "id": 317338540,
+  "center": {
+    "lat": 12.2118057,
+    "lon": -68.1967601
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "historic": "ruins",
+    "name": "Spelonk House"
+  }
+},
+{
+  "type": "way",
+  "id": 317338871,
+  "center": {
+    "lat": 12.2122610,
+    "lon": -68.1965872
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "6",
+    "man_made": "lighthouse",
+    "name": "Lighthouse Spelonk",
+    "wikidata": "Q58035955"
+  }
+},
+{
+  "type": "way",
+  "id": 317339528,
+  "center": {
+    "lat": 12.0283217,
+    "lon": -68.2373014
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "8",
+    "man_made": "lighthouse",
+    "name": "Willemstoren"
+  }
+},
+{
+  "type": "way",
+  "id": 317339775,
+  "center": {
+    "lat": 12.3112378,
+    "lon": -68.3900365
+  },
+  "tags": {
+    "historic": "ruins",
+    "name": "Watchman's House"
+  }
+},
+{
+  "type": "way",
+  "id": 317340116,
+  "center": {
+    "lat": 12.3112401,
+    "lon": -68.3901068
+  },
+  "tags": {
+    "historic": "ruins",
+    "name": "Cistern"
+  }
+},
+{
+  "type": "way",
+  "id": 317340770,
+  "center": {
+    "lat": 12.3113828,
+    "lon": -68.3900374
+  },
+  "tags": {
+    "historic": "ruins",
+    "man_made": "lighthouse",
+    "name": "Malmok Lighthouse",
+    "wikidata": "Q29509775"
+  }
+},
+{
+  "type": "way",
+  "id": 317857137,
+  "center": {
+    "lat": 12.1668248,
+    "lon": -68.3030985
+  },
+  "tags": {
+    "height": "3 m",
+    "historic": "ruins",
+    "ruins": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 320348590,
+  "center": {
+    "lat": 12.1498041,
+    "lon": -68.2770963
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Town Pier",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 321270949,
+  "center": {
+    "lat": 12.2698294,
+    "lon": -68.3454928
+  },
+  "tags": {
+    "building": "yes",
+    "museum": "nature",
+    "name": "Washington Slagbaai National Park",
+    "operator": "Stinapa",
+    "operator:type": "ngo",
+    "source": "KG Ground Survey 2015",
+    "tourism": "museum",
+    "website": "https://stinapabonaire.org/"
+  }
+},
+{
+  "type": "way",
+  "id": 355359731,
+  "center": {
+    "lat": 12.2412639,
+    "lon": -68.3353360
+  },
+  "tags": {
+    "historic": "memorial",
+    "name": "Piedra Pretu",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 361245070,
+  "center": {
+    "lat": 12.1603716,
+    "lon": -68.2257838
+  },
+  "tags": {
+    "addr:housenumber": "45 Punta Blanku",
+    "building": "house",
+    "name": "Kunuku Di Mamai Rosa",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 366569502,
+  "center": {
+    "lat": 12.1488744,
+    "lon": -68.2765494
+  },
+  "tags": {
+    "addr:city": "Kralendijk",
+    "addr:street": "Kaya C.E.B. Hellmund",
+    "building": "yes",
+    "name": "Fort Oranje",
+    "office": "government",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 370794639,
+  "center": {
+    "lat": 12.2199277,
+    "lon": -68.3518081
+  },
+  "tags": {
+    "historic": "yes",
+    "name": "Karpata Historic Site",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 371479846,
+  "center": {
+    "lat": 12.2644432,
+    "lon": -68.4135706
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 371479847,
+  "center": {
+    "lat": 12.2642003,
+    "lon": -68.4136451
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 371538365,
+  "center": {
+    "lat": 12.2354426,
+    "lon": -68.3299667
+  },
+  "tags": {
+    "historic": "monument",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 371538366,
+  "center": {
+    "lat": 12.2293738,
+    "lon": -68.3324908
+  },
+  "tags": {
+    "historic": "monument",
+    "name": "Gruta di Lourdes",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 371660108,
+  "center": {
+    "lat": 12.2387265,
+    "lon": -68.3296847
+  },
+  "tags": {
+    "historic": "memorial",
+    "memorial": "bust",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 371661940,
+  "center": {
+    "lat": 12.2368590,
+    "lon": -68.3306784
+  },
+  "tags": {
+    "historic": "memorial",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 372131116,
+  "center": {
+    "lat": 12.1753282,
+    "lon": -68.2231437
+  },
+  "tags": {
+    "landuse": "landfill",
+    "name": "Selibon Lagun",
+    "operator": "Selibon N.V.",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 372740884,
+  "center": {
+    "lat": 12.2330002,
+    "lon": -68.2816734
+  },
+  "tags": {
+    "name": "Kunuku Arawak",
+    "source": "KG Ground Survey 2015",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 372740885,
+  "center": {
+    "lat": 12.2335809,
+    "lon": -68.2821401
+  },
+  "tags": {
+    "addr:street": "Kaminda Tras Di Montana",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Kunuku Arawak",
+    "source": "KG Ground Survey 2015"
+  }
+},
+{
+  "type": "way",
+  "id": 373151050,
+  "center": {
+    "lat": 12.1672453,
+    "lon": -68.2219288
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Rancho Washikemba",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction",
+    "website": "www.rancho-washikemba.com"
+  }
+},
+{
+  "type": "way",
+  "id": 373230399,
+  "center": {
+    "lat": 12.0265713,
+    "lon": -68.2510650
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Bonaire Slave Huts",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 373230400,
+  "center": {
+    "lat": 12.0578022,
+    "lon": -68.2808079
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Bonaire Slave Huts",
+    "source": "KG Ground Survey 2015",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 420008094,
+  "center": {
+    "lat": 12.2733220,
+    "lon": -68.3427056
+  },
+  "tags": {
+    "barrier": "wall",
+    "height": "1.80",
+    "historic": "wall",
+    "material": "dead_coral"
+  }
+},
+{
+  "type": "way",
+  "id": 420015608,
+  "center": {
+    "lat": 12.1682469,
+    "lon": -68.3054011
+  },
+  "tags": {
+    "building": "yes",
+    "natural": "beach",
+    "note": "Klein Bonaire watertaxi (arrival)",
+    "route": "ferry",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 420293613,
+  "center": {
+    "lat": 12.2640226,
+    "lon": -68.4138226
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 421025271,
+  "center": {
+    "lat": 12.1578758,
+    "lon": -68.2133829
+  },
+  "tags": {
+    "addr:street": "Driving Trail",
+    "building": "yes",
+    "name:en": "Punto Blanku Chicken Farm",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 424759169,
+  "center": {
+    "lat": 12.2483585,
+    "lon": -68.3465514
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Kunuku House"
+  }
+},
+{
+  "type": "way",
+  "id": 438308251,
+  "center": {
+    "lat": 12.0831375,
+    "lon": -68.2825938
+  },
+  "tags": {
+    "man_made": "pier",
+    "name": "Salt pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1094517788,
+  "center": {
+    "lat": 12.1522699,
+    "lon": -68.2595312
+  },
+  "tags": {
+    "historic": "memorial"
+  }
+},
+{
+  "type": "way",
+  "id": 1160230790,
+  "center": {
+    "lat": 12.0826491,
+    "lon": -68.2834488
+  },
+  "tags": {
+    "man_made": "pier",
+    "name": "Salt pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1187426465,
+  "center": {
+    "lat": 12.0483075,
+    "lon": -68.2541378
+  },
+  "tags": {
+    "boundary": "protected_area",
+    "name": "Pekelmeer",
+    "protect_class": "2",
+    "protection_title": "National Marine Park",
+    "ramsar": "yes",
+    "website": "https://rsis.ramsar.org/ris/200"
+  }
+},
+{
+  "type": "way",
+  "id": 1187497166,
+  "center": {
+    "lat": 12.2670196,
+    "lon": -68.3810849
+  },
+  "tags": {
+    "boundary": "protected_area",
+    "name": "Washington Slagbaai National Park",
+    "operator": "STINAPA",
+    "protect_class": "2",
+    "protection_title": "National Park",
+    "ramsar": "yes",
+    "website": "https://rsis.ramsar.org/ris/202",
+    "wikidata": "Q2474005"
+  }
+},
+{
+  "type": "way",
+  "id": 1188151213,
+  "center": {
+    "lat": 12.1345835,
+    "lon": -68.2797913
+  },
+  "tags": {
+    "lifeguard": "no",
+    "name": "Te Amo Beach",
+    "natural": "beach",
+    "sport": "scuba_diving",
+    "supervised": "no",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 1190665092,
+  "center": {
+    "lat": 12.0281250,
+    "lon": -68.2519292
+  },
+  "tags": {
+    "historic": "ruins"
+  }
+},
+{
+  "type": "way",
+  "id": 1266396436,
+  "center": {
+    "lat": 12.1821032,
+    "lon": -68.2175108
+  },
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "Kaminda Lagun",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1307085287,
+  "center": {
+    "lat": 12.2457354,
+    "lon": -68.2989702
+  },
+  "tags": {
+    "boundary": "protected_area",
+    "fenced": "yes",
+    "name": "Kach'i Baka / LVV Kunuku",
+    "protect_class": "4",
+    "protection_title": "Reforestation Project"
+  }
+},
+{
+  "type": "way",
+  "id": 1420893008,
+  "center": {
+    "lat": 12.1677059,
+    "lon": -68.2723469
+  },
+  "tags": {
+    "historic": "memorial"
+  }
+},
+{
+  "type": "way",
+  "id": 1530669585,
+  "center": {
+    "lat": 12.1663772,
+    "lon": -68.2509267
+  },
+  "tags": {
+    "name": "Mi Kas Lagun"
+  }
+},
+{
+  "type": "way",
+  "id": 1530669613,
+  "center": {
+    "lat": 12.1664881,
+    "lon": -68.2509541
+  },
+  "tags": {
+    "name": "Mi Kas Lagun"
+  }
+},
+{
+  "type": "way",
+  "id": 1560296467,
+  "center": {
+    "lat": 12.2445449,
+    "lon": -68.2958228
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "60",
+    "name": "Kaminda Onima",
+    "oneway": "no",
+    "surface": "asphalt",
+    "zone:traffic": "BQ-BO:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1573490171,
+  "center": {
+    "lat": 12.2795248,
+    "lon": -68.3477569
+  },
+  "tags": {
+    "barrier": "wall",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1573490172,
+  "center": {
+    "lat": 12.2791843,
+    "lon": -68.3475912
+  },
+  "tags": {
+    "barrier": "wall",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1573501759,
+  "center": {
+    "lat": 12.2756886,
+    "lon": -68.3449607
+  },
+  "tags": {
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1573501760,
+  "center": {
+    "lat": 12.2759043,
+    "lon": -68.3451180
+  },
+  "tags": {
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1573501761,
+  "center": {
+    "lat": 12.2758828,
+    "lon": -68.3449861
+  },
+  "tags": {
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1573501762,
+  "center": {
+    "lat": 12.2760220,
+    "lon": -68.3451051
+  },
+  "tags": {
+    "historic": "yes",
+    "natural": "scrub"
+  }
+},
+{
+  "type": "way",
+  "id": 1573501834,
+  "center": {
+    "lat": 12.2956197,
+    "lon": -68.3583466
+  },
+  "tags": {
+    "barrier": "wall",
+    "historic": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 4283346,
+  "center": {
+    "lat": 12.2603844,
+    "lon": -68.4058432
+  },
+  "tags": {
+    "name": "Saliña Slagbaai",
+    "natural": "water",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 4284543,
+  "center": {
+    "lat": 12.0782116,
+    "lon": -68.2529718
+  },
+  "tags": {
+    "name": "Solar Salt Works",
+    "natural": "water",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 6236325,
+  "center": {
+    "lat": 12.0588149,
+    "lon": -68.2558303
+  },
+  "tags": {
+    "name": "Solar Salt Works",
+    "natural": "water",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 10337536,
+  "center": {
+    "lat": 12.1118491,
+    "lon": -68.2201346
+  },
+  "tags": {
+    "landuse": "forest",
+    "name": "Mangrove",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 21712627,
+  "center": {
+    "lat": 12.1810345,
+    "lon": -68.2195528
+  },
+  "tags": {
+    "name": "Kaminda Lagun",
+    "natural": "water",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

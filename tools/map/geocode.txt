@@ -1,0 +1,46 @@
+== Kralendijk cruise terminal Bonaire
+== Fort Oranje Kralendijk
+12.1488741 -68.2764952 Fort Oranje, Kaya C.E.B. Hellmund, Kralendijk, Bonaire, Nederland
+== Lagun Bonaire
+12.1810299 -68.2197918 Kaminda Lagun, Bonaire, Nederland
+12.1753326 -68.2262599 Selibon Lagun, Bonaire, Nederland
+12.1698723 -68.2389086 Kaminda Lagun, Antriol, Kralendijk, Bonaire, Nederland
+== Boca Onima Bonaire
+== Spelonk Bonaire lighthouse
+== Plantage Bolivia Bonaire
+== Cargill salt Bonaire
+== Willemstoren lighthouse Bonaire
+12.0283185 -68.2373018 Willemstoren Lighthouse, Bonaire, Nederland
+== Pekelmeer Bonaire
+12.0482448 -68.2675118 Pekelmeer, Bonaire, Nederland
+== Sorobon Bonaire
+12.0921145 -68.2359431 Sorobon Beach, Windsurf Paradise, Bonaire, Nederland
+12.0908598 -68.2362045 Kaminda Sorobon, Windsurf Paradise, Bonaire, Nederland
+12.0891368 -68.2431916 Kaminda Sorobon, Windsurf Paradise, Bonaire, Nederland
+== Seru Largu Bonaire
+12.1935954 -68.2721035 Seru Largu, Kibra'i Montaña, Nawati, Kralendijk, Bonaire, Nederland
+12.1936531 -68.2721008 Seru Largu, Kibra'i Montaña, Nawati, Kralendijk, Bonaire, Nederland
+== Rincon Bonaire
+12.2386709 -68.3298160 Rincon, Bonaire, Nederland
+== Washington Slagbaai National Park entrance
+== Boka Slagbaai
+== Slave huts Bonaire
+12.0266079 -68.2510739 Bonaire Slave Huts, Bonaire, Nederland
+12.0578120 -68.2807860 Bonaire Slave Huts, Kaminda Sorobon, Tera Kora, Kralendijk, Bonaire, Nederland
+== Pink Beach Bonaire
+== Te Amo Beach Bonaire
+12.1345740 -68.2796179 Te Amo Beach, Plaza Beach Resort, Kralendijk, Bonaire, Nederland
+== Lac Bay mangrove Bonaire
+== Kaminda Lagun Bonaire
+12.1810299 -68.2197918 Kaminda Lagun, Bonaire, Nederland
+12.1698723 -68.2389086 Kaminda Lagun, Antriol, Kralendijk, Bonaire, Nederland
+12.1818127 -68.2175707 Kaminda Lagun, Bonaire, Nederland
+== Karpata Bonaire
+12.2197393 -68.3520456 Karpata, Rincon, Bonaire, Nederland
+== Playa Chikitu Bonaire
+12.2796357 -68.3489542 Playa Chikitu, Bonaire, Nederland
+== Eden Beach Bonaire
+12.1643083 -68.2866682 Eden Beach Resort, Spice Beach Club Bonare, Kaya Breda, Hato, Kralendijk, Bonaire, Nederla
+12.1647262 -68.2869325 Lobby Eden Beach Resort, 73, Kaya Breda, Hato, Kralendijk, Bonaire, Nederland
+== Playa Lechi Bonaire
+12.1618731 -68.2833587 Playa Lechi, Den Tera, Kralendijk, Bonaire, Nederland
