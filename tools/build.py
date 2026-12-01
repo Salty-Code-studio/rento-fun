@@ -77,6 +77,37 @@ def is_tall(path):
     try: return int(o[o.index("pixelHeight:")+1]) > int(o[o.index("pixelWidth:")+1])
     except Exception: return False
 
+
+# Real Tripadvisor reviews, read 2026-12-01. Excerpts verbatim, trimmed with an ellipsis.
+TA_URL = "https://www.tripadvisor.com/Attraction_Review-g147268-d24126552-Reviews-Rento_Fun_Adventures-Kralendijk_Bonaire.html"
+TA_SCORE, TA_COUNT = "4.3", 71
+ATV_UTV = ["atv-east-coast","utv-four-seater"]
+BUS = ["party-bus-history-tour"]
+REVIEWS = [
+ ("Derrick","Denver, Colorado","Aug 2026",ATV_UTV,"Riding up and down the coast, taking in the beautiful scenery, visiting a lighthouse, and exploring a cave made for an unforgettable adventure."),
+ ("MrsCar","East Haven, Connecticut","May 2026",BUS,"This excursion was very easy to find the place to be to meet when we got off the cruise. … Price was much cheaper than what the cruise ship offered."),
+ ("Melanie B","Royse City, Texas","Jul 2026",ATV_UTV,"We stopped at a cave with bats, a lighthouse, a beautiful view and were informed on a lot of the island. I don’t think there is an easier way to see that part of the island than by UTV."),
+ ("Stacey C","","May 2026",ATV_UTV,"Excellent communication! Picked us up, had the gear we ordered ready upon arrival and off we went. … Very knowledgeable and made sure we all stayed safe and had fun."),
+ ("Steve and Angie","Ohio","Oct 2026",BUS,"Very professional. Gave us a great tour and a lot of information and history of the island. Would highly recommend."),
+ ("Lineke B","","Jun 2026",ATV_UTV,"Amazing tour over the east part of Bonaire. Very knowledgable guide Nixon. We had a great time!"),
+]
+def stars_svg():
+    v = float(TA_SCORE); out = ""
+    for i in range(5):
+        pct = max(0, min(1, v - i)) * 100
+        out += f'<svg viewBox="0 0 24 24"><defs><linearGradient id="g{i}"><stop offset="{pct:.0f}%" stop-color="#00AA6C"/><stop offset="{pct:.0f}%" stop-color="transparent"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#g{i})" stroke="#00AA6C" stroke-width="2"/></svg>'
+    return '<span class="stars" aria-hidden="true">' + out + '</span>'
+def review_cards(items, r=""):
+    out = ""
+    for name, place, when, slugs, text in items:
+        tour = BYSLUG[slugs[0]]["name"] if len(slugs)==1 else "ATV and UTV tour"
+        out += f'''<figure class="rv reveal"><blockquote>{E(text)}</blockquote><figcaption><b>{E(name)}</b>{(" · "+E(place)) if place else ""}<span>{E(tour)} · {E(when)}</span></figcaption></figure>'''
+    return out
+def reviews_block(items, r="", head="What guests say"):
+    if not items: return ""
+    return f'''<section class="reviews"><div class="wrap"><div class="head"><h2>{head}</h2><a class="ta" href="{TA_URL}" target="_blank" rel="noopener"><b>{TA_SCORE}</b>{stars_svg()}<span>{TA_COUNT} reviews on Tripadvisor →</span></a></div>
+<div class="rvgrid">{review_cards(items, r)}</div></div></section>'''
+
 def url(p, r=""): return f'{r}{"tour" if p["kind"]=="tour" else "rent"}/{p["slug"]}.html'
 def money(v): return "Ask" if v is None else f"${v:,.2f}".replace(".00","")
 def price_html(p):
@@ -155,7 +186,7 @@ def product_page(p):
 <h1>{E(p["name"])}</h1><p>{E(p["short"])}</p>
 <div class="facts">{"".join(f"<span>{E(f)}</span>" for f in facts)}<span>{"From "+money(p["price"])+" "+E(p["unit"]) if p["price"] else "Rates on request"}</span></div></div></section>
 <main class="wrap"><div class="product"><article>
-<h2>About</h2>{"".join(f"<p>{E(b)}</p>" for b in p["body"])}{route}{split}{notes}{gallery}
+<h2>About</h2>{"".join(f"<p>{E(b)}</p>" for b in p["body"])}{route}{split}{notes}{gallery}{"".join(review_cards([x for x in REVIEWS if p["slug"] in x[3]][:3], r)).join(['<h2>What guests say</h2><div class="rvgrid one">','</div><p class="talink"><a href="'+TA_URL+'" target="_blank" rel="noopener">'+TA_SCORE+' from '+str(TA_COUNT)+' reviews on Tripadvisor →</a></p>']) if any(p["slug"] in x[3] for x in REVIEWS) else ""}
 </article><aside class="book" id="book"></aside></div></main>'''
     return page(f'{p["name"]} · Rento Fun Bonaire', p["short"], body, r, crumbs[0], p["slug"])
 
@@ -205,6 +236,8 @@ def home():
 <section class="block" id="tours"><div class="wrap"><div class="head"><h2>Tours</h2><p>Small groups. Local guides. Real prices before you book.</p></div>
 <div class="tours">{"".join(card(p,"") for p in tours[:6])}</div>
 <p style="margin-top:28px"><a class="btn ghost" href="tours.html">All tours and the Harley ride</a></p></div></section>
+
+{reviews_block(REVIEWS)}
 
 {f'<section class="guests"><div class="wrap head"><h2>Guest photos</h2><p>Taken on our tours by guests and crew.</p></div><div class="reel">{reel}</div></section>' if own else ""}
 

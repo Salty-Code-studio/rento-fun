@@ -457,3 +457,18 @@ svg.ph-i{fill:currentColor!important;stroke:none!important}
 .sc-ph.tall img.fill{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px);opacity:.85}
 .sc-ph.tall img:not(.fill){position:relative;object-fit:contain}
 .stopcard.on .sc-ph.tall img{transform:none}
+
+/* reviews */
+.reviews{padding:96px 0;background:var(--paper,#F3ECDF)}
+.reviews .ta{display:flex;align-items:center;gap:12px;color:var(--ink,#0B2530);text-decoration:none;font-family:var(--mono);font-size:14px}
+.reviews .ta b{font:800 56px/1 var(--display,'Big Shoulders Display');}
+.stars{display:inline-flex;gap:3px}.stars svg{width:16px;height:16px}
+.rvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rvgrid.one{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.rv{margin:0;background:#fff;border:1px solid rgba(11,37,48,.1);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 1px 2px rgba(11,37,48,.04),0 12px 30px -18px rgba(11,37,48,.25)}
+.rv blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--ink,#0B2530)}
+.rv figcaption{font-size:14px;color:var(--muted)}
+.rv figcaption b{color:var(--ink,#0B2530)}
+.rv figcaption span{display:block;font-family:var(--mono);font-size:12px;margin-top:4px}
+.talink{margin-top:14px}.talink a{color:var(--dust,#E05A24);font-weight:600}
+@media(max-width:900px){.rvgrid{grid-template-columns:minmax(0,1fr)}}
